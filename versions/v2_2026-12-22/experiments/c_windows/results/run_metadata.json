@@ -1,0 +1,53 @@
+{
+  "track": "c_windows",
+  "timestamp": "2026-12-22T11:44:52",
+  "python": "3.13.3",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "sklearn": "1.9.0",
+  "pandas": "2.2.3",
+  "numpy": "2.5.0",
+  "seed": 42,
+  "dry_run": false,
+  "sample": {
+    "start": "1881-01-01",
+    "end": "2023-06-01",
+    "months": 1710
+  },
+  "split": {
+    "train": [
+      "1881-01-01",
+      "1980-09-01",
+      1197
+    ],
+    "val": [
+      "1980-10-01",
+      "2002-01-01",
+      256
+    ],
+    "test": [
+      "2002-02-01",
+      "2023-06-01",
+      257
+    ]
+  },
+  "walk_forward": {
+    "first_year": 1980,
+    "last_year": 2023,
+    "rule": "预测日历年Y时训练截止Y-1-12；季度/半年区块训练截止区块首月前一个月",
+    "rolling_definition": "[fit_end 往前 N 年整, fit_end]（N*12 个月）",
+    "start_year": "扩展窗口下界 1946-01 或 1970-01",
+    "weighting": "w=0.5**(months_to_fit_end/(12*HL))，归一化均值1；scaler与model均加权"
+  },
+  "cost": 0.001,
+  "threshold": 0.5,
+  "bootstrap": {
+    "n_boot": 1000,
+    "block_len": 12,
+    "seed": 42,
+    "type": "circular moving block, paired"
+  },
+  "n_schemes": 68,
+  "n_fits": 3338,
+  "total_seconds": 316.09906249999995,
+  "hyperparams_source": "outputs/results/best_params.csv (v1 验证集最优，固定不重调)"
+}

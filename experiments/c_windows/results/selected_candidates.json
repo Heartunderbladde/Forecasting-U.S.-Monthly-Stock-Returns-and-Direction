@@ -1,0 +1,37 @@
+{
+  "rule": "仅使用验证期（1980-10–2002-01）walk-forward 指标；主指标：分类 AUC、回归 RMSE。δ>0 表示优于同配置扩展窗口基线（RMSE 取基线-方案）。val_robust：主指标改善 且 90% 配对移动区块 bootstrap CI 下界>0（12月区块,1000次） 且 val_early/val_late 均改善 且 ≥2 个次要指标改善（分类：Acc/BalAcc/Sharpe/MaxDD；回归：R²/IC_Spearman/DA/Sharpe）。T1=val_robust且同族一致；T2=val_robust；T3=val_moderate且同族一致；同层内取验证期主指标改进量最大者。测试集结果在选优后仅作报告。",
+  "selection": {
+    "classification": null,
+    "regression": {
+      "tier": "T3",
+      "scheme_id": "reg_full_Ridge__hl30",
+      "cfg_key": "reg_full_Ridge",
+      "config_label": "全量·Ridge",
+      "variant": "hl30",
+      "spec": "扩展窗口·指数权重半衰期30年",
+      "role": "主要",
+      "val_primary_metric": "RMSE",
+      "val_primary": 0.03375202309059445,
+      "val_d_primary": 0.00019076610458809012,
+      "val_boot_ci": [
+        -0.00015784353191256002,
+        0.0005611864779364244
+      ],
+      "val_boot_p": 0.398,
+      "val_early_d_primary": -6.372162387627972e-05,
+      "val_late_d_primary": 0.00043692970303648576,
+      "test_primary_metric": "RMSE",
+      "test_primary": 0.03913775288368259,
+      "test_d_primary": -0.0006176779858167517,
+      "test_primary_better": false,
+      "test_n_secondary_better": 2,
+      "test_deltas": {
+        "R2": -0.0327815107659184,
+        "IC_Spearman": -0.016188438829065233,
+        "DA": 0.0038910505836575737,
+        "Sharpe": 0.009285371825687005
+      }
+    }
+  },
+  "test_included": true
+}

@@ -1,0 +1,37 @@
+﻿task,comparison,metric,delta,ci_low,ci_high,p_boot,dm_stat,dm_p,mcnemar_b,mcnemar_c,mcnemar_p,note
+regression,price_macro·HistGBDT vs v1同模型(price·HistGBDT),dRMSE,0.00019312165869579787,-0.0012936209670111687,0.0017671586145511856,0.837,0.23076409043541432,0.817682392817427,,,,delta=新−旧; DM<0 表示新优于旧
+regression,price_macro·HistGBDT vs v1同模型(price·HistGBDT),dR2,-0.012854735026445643,-0.10831378970190889,0.06491439212610434,0.837,0.23076409043541432,0.817682392817427,,,,delta=新−旧; DM<0 表示新优于旧
+regression,price_macro·HistGBDT vs v1同模型(price·HistGBDT),dIC,0.048805739209339935,-0.034707486310407466,0.1374778843829367,0.268,0.23076409043541432,0.817682392817427,,,,delta=新−旧; DM<0 表示新优于旧
+regression,price_macro·HistGBDT vs v1同模型(price·HistGBDT),dDA,-0.0007976653696498046,-0.05836575875486383,0.05457198443579716,1.0,0.23076409043541432,0.817682392817427,,,,delta=新−旧; DM<0 表示新优于旧
+regression,price_macro·RandomForest vs v1同模型(price·RandomForest),dRMSE,-0.00041445307845275374,-0.0016510447958264696,0.0007401909074676593,0.501,-0.7026745047940447,0.48289707813487714,,,,delta=新−旧; DM<0 表示新优于旧
+regression,price_macro·RandomForest vs v1同模型(price·RandomForest),dR2,0.020561008577143595,-0.04194097414834124,0.08031178498262263,0.501,-0.7026745047940447,0.48289707813487714,,,,delta=新−旧; DM<0 表示新优于旧
+regression,price_macro·RandomForest vs v1同模型(price·RandomForest),dIC,0.11783447040660025,0.028633889268173125,0.20860178431389392,0.01,-0.7026745047940447,0.48289707813487714,,,,delta=新−旧; DM<0 表示新优于旧
+regression,price_macro·RandomForest vs v1同模型(price·RandomForest),dDA,-0.035984435797665366,-0.09737354085603112,0.027237354085603016,0.287,-0.7026745047940447,0.48289707813487714,,,,delta=新−旧; DM<0 表示新优于旧
+regression,price_macro·Ridge vs v1同模型(price·Ridge),dRMSE,-0.0004100556674583864,-0.0009624479507546483,0.00016746126073652657,0.158,-1.4529070066649081,0.1474742148622865,,,,delta=新−旧; DM<0 表示新优于旧
+regression,price_macro·Ridge vs v1同模型(price·Ridge),dR2,0.02150295391241808,-0.008757614347537912,0.05281828316891776,0.158,-1.4529070066649081,0.1474742148622865,,,,delta=新−旧; DM<0 表示新优于旧
+regression,price_macro·Ridge vs v1同模型(price·Ridge),dIC,0.03560090464299948,-0.023306363955618487,0.09460162956410105,0.233,-1.4529070066649081,0.1474742148622865,,,,delta=新−旧; DM<0 表示新优于旧
+regression,price_macro·Ridge vs v1同模型(price·Ridge),dDA,0.00025486381322957236,-0.03891050583657585,0.03891050583657585,1.0,-1.4529070066649081,0.1474742148622865,,,,delta=新−旧; DM<0 表示新优于旧
+regression,候选最终(price_macro·HistGBDT) vs v1验证集最优(price·HistGBDT),dRMSE,0.00019312165869579787,-0.0012936209670111687,0.0017671586145511856,0.837,0.23076409043541432,0.817682392817427,,,,delta=新−旧; DM<0 表示新优于旧
+regression,候选最终(price_macro·HistGBDT) vs v1验证集最优(price·HistGBDT),dR2,-0.012854735026445643,-0.10831378970190889,0.06491439212610434,0.837,0.23076409043541432,0.817682392817427,,,,delta=新−旧; DM<0 表示新优于旧
+regression,候选最终(price_macro·HistGBDT) vs v1验证集最优(price·HistGBDT),dIC,0.048805739209339935,-0.034707486310407466,0.1374778843829367,0.268,0.23076409043541432,0.817682392817427,,,,delta=新−旧; DM<0 表示新优于旧
+regression,候选最终(price_macro·HistGBDT) vs v1验证集最优(price·HistGBDT),dDA,-0.0007976653696498046,-0.05836575875486383,0.05457198443579716,1.0,0.23076409043541432,0.817682392817427,,,,delta=新−旧; DM<0 表示新优于旧
+classification,full_macro·HistGBDT vs v1同模型(price_val·HistGBDT),dAccuracy,0.024147859922178987,-0.027237354085603016,0.07392996108949423,0.395,,,25.0,19.0,0.4513808323961257,"delta=新−旧; McNemar b=新对旧错, c=新错旧对"
+classification,full_macro·HistGBDT vs v1同模型(price_val·HistGBDT),dBAcc,0.0425708266125927,-0.006675199588349975,0.09418754146032918,0.096,,,25.0,19.0,0.4513808323961257,"delta=新−旧; McNemar b=新对旧错, c=新错旧对"
+classification,full_macro·HistGBDT vs v1同模型(price_val·HistGBDT),dAUC,0.08715007941286326,0.033129760663520275,0.1414941623004003,0.0,,,25.0,19.0,0.4513808323961257,"delta=新−旧; McNemar b=新对旧错, c=新错旧对"
+classification,full_macro·HistGBDT vs v1同模型(price_val·HistGBDT),dBrier,-0.018307706826886743,-0.031319792614498874,-0.006434631881909735,0.003,,,25.0,19.0,0.4513808323961257,"delta=新−旧; McNemar b=新对旧错, c=新错旧对"
+classification,full_macro·Logistic vs v1同模型(full·Logistic),dAccuracy,0.012124513618677042,-0.023346303501945553,0.05058365758754868,0.591,,,14.0,11.0,0.6900379657745361,"delta=新−旧; McNemar b=新对旧错, c=新错旧对"
+classification,full_macro·Logistic vs v1同模型(full·Logistic),dBAcc,-0.00922532505513902,-0.046488301268473205,0.02495509669096103,0.627,,,14.0,11.0,0.6900379657745361,"delta=新−旧; McNemar b=新对旧错, c=新错旧对"
+classification,full_macro·Logistic vs v1同模型(full·Logistic),dAUC,-0.045848080380117597,-0.09445856797408866,0.0009195250554298556,0.057,,,14.0,11.0,0.6900379657745361,"delta=新−旧; McNemar b=新对旧错, c=新错旧对"
+classification,full_macro·Logistic vs v1同模型(full·Logistic),dBrier,0.0055359493891312846,-0.007296060680892281,0.019185745043813658,0.429,,,14.0,11.0,0.6900379657745361,"delta=新−旧; McNemar b=新对旧错, c=新错旧对"
+classification,full_macro·RandomForest vs v1同模型(price·RandomForest),dAccuracy,0.05756614785992218,0.011673151750972832,0.10505836575875482,0.019,,,26.0,11.0,0.020073851919732988,"delta=新−旧; McNemar b=新对旧错, c=新错旧对"
+classification,full_macro·RandomForest vs v1同模型(price·RandomForest),dBAcc,0.0490674170324675,-0.0008911547267172467,0.10116539593365426,0.055,,,26.0,11.0,0.020073851919732988,"delta=新−旧; McNemar b=新对旧错, c=新错旧对"
+classification,full_macro·RandomForest vs v1同模型(price·RandomForest),dAUC,0.01511714145197082,-0.022456150009975574,0.05422554846646292,0.423,,,26.0,11.0,0.020073851919732988,"delta=新−旧; McNemar b=新对旧错, c=新错旧对"
+classification,full_macro·RandomForest vs v1同模型(price·RandomForest),dBrier,-0.005500946379243903,-0.011836113093315555,0.0008463464862089464,0.089,,,26.0,11.0,0.020073851919732988,"delta=新−旧; McNemar b=新对旧错, c=新错旧对"
+classification,候选最终(full_macro·Logistic) vs v1验证集最优(full·Logistic),dAccuracy,0.012124513618677042,-0.023346303501945553,0.05058365758754868,0.591,,,14.0,11.0,0.6900379657745361,"delta=新−旧; McNemar b=新对旧错, c=新错旧对"
+classification,候选最终(full_macro·Logistic) vs v1验证集最优(full·Logistic),dBAcc,-0.00922532505513902,-0.046488301268473205,0.02495509669096103,0.627,,,14.0,11.0,0.6900379657745361,"delta=新−旧; McNemar b=新对旧错, c=新错旧对"
+classification,候选最终(full_macro·Logistic) vs v1验证集最优(full·Logistic),dAUC,-0.045848080380117597,-0.09445856797408866,0.0009195250554298556,0.057,,,14.0,11.0,0.6900379657745361,"delta=新−旧; McNemar b=新对旧错, c=新错旧对"
+classification,候选最终(full_macro·Logistic) vs v1验证集最优(full·Logistic),dBrier,0.0055359493891312846,-0.007296060680892281,0.019185745043813658,0.429,,,14.0,11.0,0.6900379657745361,"delta=新−旧; McNemar b=新对旧错, c=新错旧对"
+classification,候选最终(full_macro·Logistic) vs 永远看涨,dAccuracy,-0.011383268482490274,-0.05836575875486383,0.035019455252918275,0.692,,,17.0,20.0,0.7428293587290682,"delta=新−旧; McNemar b=新对旧错, c=新错旧对"
+classification,候选最终(full_macro·Logistic) vs 永远看涨,dBAcc,0.03644687345207946,-0.010418089311596703,0.08402215649364038,0.129,,,17.0,20.0,0.7428293587290682,"delta=新−旧; McNemar b=新对旧错, c=新错旧对"
+classification,候选最终(full_macro·Logistic) vs 永远看涨,dAUC,0.03349384034993602,-0.07009011498860031,0.14139830791867308,0.541,,,17.0,20.0,0.7428293587290682,"delta=新−旧; McNemar b=新对旧错, c=新错旧对"
+classification,候选最终(full_macro·Logistic) vs 永远看涨,dBrier,0.0002005291313087563,-0.017520160664537234,0.01890509384281747,0.978,,,17.0,20.0,0.7428293587290682,"delta=新−旧; McNemar b=新对旧错, c=新错旧对"

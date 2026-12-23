@@ -1,0 +1,7 @@
+{
+  "track": "d_features",
+  "seed": 42,
+  "n_boot": 2000,
+  "elapsed_sec": 102.44,
+  "note": "事后探索性诊断；不影响 run.py 的预注册选择流程。"
+}

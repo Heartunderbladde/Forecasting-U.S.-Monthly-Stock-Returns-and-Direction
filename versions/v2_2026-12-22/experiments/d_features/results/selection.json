@@ -1,0 +1,61 @@
+{
+  "rule": "候选=7 个（price_v2, full_plus, curated_v1, curated_v2, curated_v3, full_macro, price_macro）；回归取验证 RMSE 最小（Ridge alpha 网格），分类取验证 AUC 最大（Logistic C 网格）；测试集未参与选择。",
+  "provenance": {
+    "预注册候选": [
+      "price_v2",
+      "full_plus",
+      "curated_v1",
+      "curated_v2",
+      "curated_v3"
+    ],
+    "验证集诊断后细化": [
+      "full_macro",
+      "price_macro"
+    ],
+    "说明": "full_macro = v1_full + 精选宏观/估值/交互扩展（去掉验证集上无增益的技术扩展）；price_macro = v1_price + long_rate_rz + cpi_rz + ret1_x_vol12。二者仍仅用训练/验证集信息构造与选择，但属于对验证集的第二次利用，存在额外选择偏差风险。"
+  },
+  "regression": {
+    "feature_set": "price_macro",
+    "label": "价格核心+精选3 (11)",
+    "source": "验证集诊断后细化",
+    "n_features": 11,
+    "model": "Ridge",
+    "params": {
+      "alpha": 100.0
+    },
+    "val_RMSE": 0.033118933868255665,
+    "val_R2": 0.0835421155801479,
+    "val_IC_Spearman": 0.2633103971160448,
+    "val_DA": 0.6328125
+  },
+  "classification": {
+    "feature_set": "full_macro",
+    "label": "全量+精选扩展 (28)",
+    "source": "验证集诊断后细化",
+    "n_features": 28,
+    "model": "Logistic",
+    "params": {
+      "C": 10.0
+    },
+    "val_Accuracy": 0.65625,
+    "val_BalancedAccuracy": 0.6227711858912015,
+    "val_AUC": 0.6432600661349931,
+    "val_Brier": 0.2301421627261404
+  },
+  "selected_candidates": [
+    "price_macro",
+    "full_macro"
+  ],
+  "final_test_configs_by_val": {
+    "regression": {
+      "model": "HistGBDT",
+      "param": "{'learning_rate': 0.1, 'max_depth': 2, 'max_iter': 200}",
+      "val": 0.03242590190627266
+    },
+    "classification": {
+      "model": "Logistic",
+      "param": "C=10.0",
+      "val": 0.6432600661349931
+    }
+  }
+}

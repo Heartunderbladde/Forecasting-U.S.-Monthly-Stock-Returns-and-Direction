@@ -1,0 +1,37 @@
+﻿task,feature_set,model,param,n_features,RMSE,R2,IC_Spearman,DA,Accuracy,BalancedAccuracy,AUC,Brier
+regression,price_macro,RandomForest,"{'max_depth': 4, 'min_samples_leaf': 5}",11,0.033299146622328524,0.07354138655845877,0.2508130350980106,0.62890625,,,,
+regression,price_macro,RandomForest,"{'max_depth': 4, 'min_samples_leaf': 15}",11,0.03351926365685378,0.06125258282666357,0.25326733806363005,0.61328125,,,,
+regression,price_macro,RandomForest,"{'max_depth': 8, 'min_samples_leaf': 5}",11,0.0329894921177566,0.09069186811398366,0.28033374341954675,0.640625,,,,
+regression,price_macro,RandomForest,"{'max_depth': 8, 'min_samples_leaf': 15}",11,0.03328358582197191,0.0744070585386839,0.27484907873655295,0.6484375,,,,
+regression,price_macro,RandomForest,"{'max_depth': None, 'min_samples_leaf': 5}",11,0.03292532921189883,0.09422554568151709,0.28696784161135264,0.62890625,,,,
+regression,price_macro,RandomForest,"{'max_depth': None, 'min_samples_leaf': 15}",11,0.03327261418156284,0.07501718505420618,0.2731953822384985,0.6328125,,,,
+regression,price_macro,HistGBDT,"{'learning_rate': 0.03, 'max_depth': 2, 'max_iter': 100}",11,0.03340854317477477,0.06744406144908599,0.2636162115794027,0.6328125,,,,
+regression,price_macro,HistGBDT,"{'learning_rate': 0.03, 'max_depth': 2, 'max_iter': 200}",11,0.03303805610932173,0.0880127037246703,0.2836939716571541,0.640625,,,,
+regression,price_macro,HistGBDT,"{'learning_rate': 0.03, 'max_depth': 3, 'max_iter': 100}",11,0.033297928690137625,0.07360915665157375,0.25908315253968117,0.63671875,,,,
+regression,price_macro,HistGBDT,"{'learning_rate': 0.03, 'max_depth': 3, 'max_iter': 200}",11,0.03276159336132806,0.1032118787631966,0.29690312040047584,0.64453125,,,,
+regression,price_macro,HistGBDT,"{'learning_rate': 0.05, 'max_depth': 2, 'max_iter': 100}",11,0.03316596323377072,0.08093750067216987,0.2749945940408183,0.64453125,,,,
+regression,price_macro,HistGBDT,"{'learning_rate': 0.05, 'max_depth': 2, 'max_iter': 200}",11,0.03266896287290113,0.10827588675370403,0.2977823286878859,0.640625,,,,
+regression,price_macro,HistGBDT,"{'learning_rate': 0.05, 'max_depth': 3, 'max_iter': 100}",11,0.03296542923968925,0.09201790191089187,0.28165274805569773,0.65234375,,,,
+regression,price_macro,HistGBDT,"{'learning_rate': 0.05, 'max_depth': 3, 'max_iter': 200}",11,0.03264875137998935,0.10937892148700357,0.30094008573824416,0.640625,,,,
+regression,price_macro,HistGBDT,"{'learning_rate': 0.1, 'max_depth': 2, 'max_iter': 100}",11,0.032755269776819716,0.10355803825020149,0.2940062597115634,0.6328125,,,,
+regression,price_macro,HistGBDT,"{'learning_rate': 0.1, 'max_depth': 2, 'max_iter': 200}",11,0.03242590190627266,0.12149559181275082,0.30917588634159054,0.62890625,,,,
+regression,price_macro,HistGBDT,"{'learning_rate': 0.1, 'max_depth': 3, 'max_iter': 100}",11,0.032799981036471366,0.10110906407917797,0.28768990964769137,0.6328125,,,,
+regression,price_macro,HistGBDT,"{'learning_rate': 0.1, 'max_depth': 3, 'max_iter': 200}",11,0.03302658520898731,0.08864588258053618,0.2931300210628681,0.62109375,,,,
+classification,full_macro,RandomForest,"{'max_depth': 4, 'min_samples_leaf': 5}",28,,,,,0.5703125,0.5475588406924723,0.5928807624975685,0.23517110685703954
+classification,full_macro,RandomForest,"{'max_depth': 4, 'min_samples_leaf': 15}",28,,,,,0.5703125,0.54152888543085,0.5937236594696234,0.2353515378231159
+classification,full_macro,RandomForest,"{'max_depth': 8, 'min_samples_leaf': 5}",28,,,,,0.5546875,0.5470401348635154,0.57667120534267,0.2403302760111464
+classification,full_macro,RandomForest,"{'max_depth': 8, 'min_samples_leaf': 15}",28,,,,,0.5546875,0.5209103287298191,0.5783569992867795,0.2367259329056261
+classification,full_macro,RandomForest,"{'max_depth': None, 'min_samples_leaf': 5}",28,,,,,0.56640625,0.5464241716916294,0.5706412500810478,0.24099903078106738
+classification,full_macro,RandomForest,"{'max_depth': None, 'min_samples_leaf': 15}",28,,,,,0.5703125,0.5435388705180575,0.5783569992867794,0.23647675813883356
+classification,full_macro,HistGBDT,"{'learning_rate': 0.03, 'max_depth': 2, 'max_iter': 100}",28,,,,,0.60546875,0.5577708617000584,0.5882772482655775,0.23529139516062575
+classification,full_macro,HistGBDT,"{'learning_rate': 0.03, 'max_depth': 2, 'max_iter': 200}",28,,,,,0.58203125,0.5409129222589639,0.5810153666601828,0.23768634852903078
+classification,full_macro,HistGBDT,"{'learning_rate': 0.03, 'max_depth': 3, 'max_iter': 100}",28,,,,,0.59375,0.5624067950463594,0.5771250729430071,0.23941095957994202
+classification,full_macro,HistGBDT,"{'learning_rate': 0.03, 'max_depth': 3, 'max_iter': 200}",28,,,,,0.56640625,0.5484341567788368,0.5712572132529339,0.2459683474110812
+classification,full_macro,HistGBDT,"{'learning_rate': 0.05, 'max_depth': 2, 'max_iter': 100}",28,,,,,0.59375,0.5483368994359074,0.588504182065746,0.23543127484986334
+classification,full_macro,HistGBDT,"{'learning_rate': 0.05, 'max_depth': 2, 'max_iter': 200}",28,,,,,0.5859375,0.5460675614342216,0.571419308824483,0.24199951077448387
+classification,full_macro,HistGBDT,"{'learning_rate': 0.05, 'max_depth': 3, 'max_iter': 100}",28,,,,,0.58203125,0.5590027880438306,0.5668157945924918,0.24483933774925887
+classification,full_macro,HistGBDT,"{'learning_rate': 0.05, 'max_depth': 3, 'max_iter': 200}",28,,,,,0.5546875,0.5289502690786487,0.5506062374375933,0.25752669094116987
+classification,full_macro,HistGBDT,"{'learning_rate': 0.1, 'max_depth': 2, 'max_iter': 100}",28,,,,,0.609375,0.5769953964857679,0.5708357647669066,0.24317908847355782
+classification,full_macro,HistGBDT,"{'learning_rate': 0.1, 'max_depth': 2, 'max_iter': 200}",28,,,,,0.59765625,0.55751150878558,0.5700901251377812,0.24676209367622018
+classification,full_macro,HistGBDT,"{'learning_rate': 0.1, 'max_depth': 3, 'max_iter': 100}",28,,,,,0.546875,0.5286909161641704,0.5481099656357388,0.2576156559009978
+classification,full_macro,HistGBDT,"{'learning_rate': 0.1, 'max_depth': 3, 'max_iter': 200}",28,,,,,0.51953125,0.5127082928094404,0.5477533553783311,0.28184645622519955

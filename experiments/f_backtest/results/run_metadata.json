@@ -1,0 +1,161 @@
+{
+  "track": "f_backtest",
+  "timestamp": "2026-12-22T11:42:49",
+  "python": "3.13.3",
+  "numpy": "2.5.0",
+  "pandas": "2.2.3",
+  "seed": 42,
+  "runtime_sec": 34.03,
+  "section_runtime_sec": {
+    "load_and_signals": 1.32,
+    "B1_sizing": 0.69,
+    "B2_overlay": 0.38,
+    "B3_subperiod": 0.13,
+    "B4_conventions": 18.8,
+    "B5_bootstrap": 12.72,
+    "total": 34.03
+  },
+  "data": {
+    "main_sample": [
+      "1881-01-01",
+      "2023-06-01",
+      1710
+    ],
+    "train": [
+      "1881-01-01",
+      "1980-09-01",
+      1197
+    ],
+    "val": [
+      "1980-10-01",
+      "2002-01-01",
+      256
+    ],
+    "test": [
+      "2002-02-01",
+      "2023-06-01",
+      257
+    ],
+    "test_up_rate": 0.6536964980544747,
+    "price_frame": [
+      "1872-01-01",
+      "2026-07-01",
+      1855
+    ],
+    "price_extension_37m": [
+      "2023-07-01",
+      "2026-07-01",
+      37
+    ]
+  },
+  "v1_reproduction": {
+    "test_wf_max_abs_prob_diff": 6.938893903907228e-17,
+    "extension_34m_max_abs_prob_diff": 5.551115123125783e-17,
+    "base_test_metrics": {
+      "CAGR": 0.07603234620707222,
+      "Vol": 0.10101552306648855,
+      "Sharpe": 0.7794366576809587,
+      "MDD": -0.2008497487071762,
+      "Calmar": 0.37855335491567704,
+      "Exposure": 0.7898832684824902,
+      "Turnover": 71.0,
+      "SwitchMonths": 71,
+      "CumCost": 0.07100000000000001,
+      "Months": 257
+    }
+  },
+  "selection_provenance": {
+    "criteria": "主口径=val_WF Sharpe（与测试期 walk-forward 部署一致）；敏感性=val_ST Sharpe（v1 验证集惯例）；同时报告 Calmar 选择结果；测试集不参与选择。",
+    "sizing": {
+      "all_valWF_Sharpe": "tier_0.475_0.525_0.50",
+      "all_valST_Sharpe": "tier_0.475_0.600_0.75",
+      "all_valWF_Calmar": "ramp_0.500_0.600",
+      "all_valST_Calmar": "ramp_0.550_0.650",
+      "ramp_valWF_Sharpe": "ramp_0.450_0.550",
+      "ramp_valST_Sharpe": "ramp_0.400_0.650",
+      "ramp_valWF_Calmar": "ramp_0.500_0.600",
+      "ramp_valST_Calmar": "ramp_0.550_0.650",
+      "tier_valWF_Sharpe": "tier_0.475_0.525_0.50",
+      "tier_valST_Sharpe": "tier_0.475_0.600_0.75",
+      "tier_valWF_Calmar": "tier_0.450_0.550_0.25",
+      "tier_valST_Calmar": "tier_0.475_0.600_0.50"
+    },
+    "overlay": {
+      "all_valWF_Sharpe": "trend_half",
+      "all_valST_Sharpe": "trend_half",
+      "all_valWF_Calmar": "voltarget_10_trend",
+      "all_valST_Calmar": "voltarget_10_trend",
+      "trend_valWF_Sharpe": "trend_half",
+      "trend_valST_Sharpe": "trend_half",
+      "trend_valWF_Calmar": "trend_full",
+      "trend_valST_Calmar": "trend_full",
+      "voltarget_valWF_Sharpe": "voltarget_0.15",
+      "voltarget_valST_Sharpe": "voltarget_0.15",
+      "voltarget_valWF_Calmar": "voltarget_0.15",
+      "voltarget_valST_Calmar": "voltarget_0.15",
+      "vol_filters_valWF_Sharpe": "voltarget_10_trend",
+      "vol_filters_valST_Sharpe": "voltarget_10_trend",
+      "vol_filters_valWF_Calmar": "voltarget_10_trend",
+      "vol_filters_valST_Calmar": "voltarget_10_trend"
+    },
+    "note_on_test_diagnostics": "b1/b2 的 test_report_DIAGNOSTIC_ONLY 文件含全部候选项的测试集指标，仅用于敏感性/秩稳定性诊断；按测试集 Sharpe 挑规则属于测试集筛选，存在过拟合风险，不可直接采纳。"
+  },
+  "subperiod_definition": {
+    "primary": {
+      "P1": "2002-02–2012-12 (131m)",
+      "P2": "2013-01–2023-06 (126m)"
+    },
+    "sensitivity": {
+      "P1b": "2002-02–2011-12 (119m)",
+      "P2b": "2012-01–2023-06 (138m)"
+    },
+    "note": "每个子区间独立从空仓开始（首月建仓计入一次成本）。"
+  },
+  "conventions": {
+    "total_return": "r_total_t=(P_{t+1}+Dividend_t/12)/P_t-1，Dividend 为截至 t 的滚动 12m 股息；主样本内有效；忽略税费/再投资时点/股息增长。",
+    "cash_rf": "现金月收益=LongRate_t/1200（10 年期利率代理，非真实短端利率）；含息现金 Sharpe 跨利率 regime 不可比，仅用于测试期报告。",
+    "cash_rf_info": {
+      "rf_annual_mean_pct_val": 8.2362109375,
+      "rf_annual_mean_pct_test": 2.999143968871595,
+      "rf_proxy_monthly_vol_annualized_pct_test": 0.33166758843233496,
+      "rf_proxy_sharpe_test": 9.042620001090231,
+      "rf_proxy_sharpe_val": 10.762715454510452
+    },
+    "excess_target": "target_dir_excess = 1[target_log - LongRate/1200 > 0]；val 与 test 利率 regime 差异大（见 cash_rf_info），信号行为不稳定。",
+    "extension": "price-only 模型；static=2023-06 前拟合一次（v1 风格）；walkforward=按自然年扩展重训，2023-07..12 用 2023-06 前样本。",
+    "horizon_3m": "3m 标签重叠，有效样本约 86，仅扩展观察。"
+  },
+  "notes": [
+    "含息现金口径的 Sharpe 受利率水平影响极大（1980–2002 长债均值约 8.2%，测试期约 3.0%），仅作测试期报告口径，未用于任何验证集选参/选阈值。",
+    "3 个月期限标签逐月重叠，有效样本约 86，且 3m 训练模型在测试期准确率低于永远看涨，仅作扩展观察。"
+  ],
+  "files": [
+    "b1_probability_band_stats_TEST_DIAGNOSTIC.csv",
+    "b1_sizing_cost_sensitivity.csv",
+    "b1_sizing_rank_stability.csv",
+    "b1_sizing_selected_summary.csv",
+    "b1_sizing_test_report_DIAGNOSTIC_ONLY.csv",
+    "b1_sizing_topk_selection.csv",
+    "b1_sizing_valST_grid.csv",
+    "b1_sizing_valWF_grid.csv",
+    "b2_overlay_cost_sensitivity.csv",
+    "b2_overlay_rank_stability.csv",
+    "b2_overlay_selected_summary.csv",
+    "b2_overlay_test_report_DIAGNOSTIC_ONLY.csv",
+    "b2_overlay_valST_grid.csv",
+    "b2_overlay_valWF_grid.csv",
+    "b3_drawdown_episodes.csv",
+    "b3_subperiod_cost_sensitivity.csv",
+    "b3_subperiod_summary.csv",
+    "b4_conventions_backtest.csv",
+    "b4_excess_target_backtest.csv",
+    "b4_excess_target_classification.csv",
+    "b4_extension_predictions.csv",
+    "b4_extension_summary.csv",
+    "b4_horizon_3m.csv",
+    "b4_simple_vs_log.csv",
+    "b5_bootstrap_block_sensitivity.csv",
+    "b5_bootstrap_full.csv",
+    "b5_bootstrap_subperiods.csv"
+  ]
+}

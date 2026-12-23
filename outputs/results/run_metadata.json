@@ -1,0 +1,125 @@
+{
+  "python": "3.13.3",
+  "seed": 42,
+  "raw_shape": [
+    1868,
+    9
+  ],
+  "cleaned_missing_cells": 412,
+  "sample_months": 1710,
+  "sample_start": "1881-01",
+  "sample_end": "2023-06",
+  "split": {
+    "train": [
+      "1881-01",
+      "1980-09",
+      1197
+    ],
+    "val": [
+      "1980-10",
+      "2002-01",
+      256
+    ],
+    "test": [
+      "2002-02",
+      "2023-06",
+      257
+    ]
+  },
+  "test_up_rate": 0.6536964980544747,
+  "train_up_rate": 0.5505430242272348,
+  "val_up_rate": 0.62109375,
+  "best_cfg": {
+    "regression": {
+      "feature_set": "price",
+      "model": "HistGBDT",
+      "params": {
+        "learning_rate": 0.1,
+        "max_depth": 2,
+        "max_iter": 200
+      },
+      "val_score": 0.03299914530772804
+    },
+    "classification": {
+      "feature_set": "full",
+      "model": "Logistic",
+      "params": {
+        "model__C": 0.1
+      },
+      "val_score": 0.6104519224534787
+    }
+  },
+  "accuracy_ci": {
+    "accuracy": 0.6303501945525292,
+    "n": 257,
+    "wilson_low": 0.5698183843951466,
+    "wilson_high": 0.6870424844233239
+  },
+  "backtest_selected_clf": {
+    "策略": "最优分类：全量 (18)·逻辑回归",
+    "说明": "验证集 AUC 最优",
+    "月数": 257,
+    "累计收益": 3.8038829094272026,
+    "年化收益(CAGR)": 0.07603234620707222,
+    "年化波动": 0.10101552306648855,
+    "Sharpe": 0.7794366576809587,
+    "最大回撤": -0.2008497487071762,
+    "Calmar": 0.37855335491567704,
+    "月胜率": 0.5369649805447471,
+    "持仓月胜率": 0.6798029556650246,
+    "持仓比例": 0.7898832684824902,
+    "换仓次数": 71,
+    "累计成本": 0.07100000000000001
+  },
+  "backtest_buy_hold": {
+    "策略": "买入持有",
+    "说明": "SP500 价格收益，同区间、无成本",
+    "月数": 257,
+    "累计收益": 3.0957557669419558,
+    "年化收益(CAGR)": 0.06804972668370635,
+    "年化波动": 0.12892830653409879,
+    "Sharpe": 0.5788561305606504,
+    "最大回撤": -0.508248574360573,
+    "Calmar": 0.1338906395739912,
+    "月胜率": 0.6536964980544747,
+    "持仓月胜率": 0.6536964980544747,
+    "持仓比例": 1.0,
+    "换仓次数": 0,
+    "累计成本": 0.0
+  },
+  "extension": {
+    "Accuracy": 0.7941176470588235,
+    "BalancedAccuracy": 0.6058201058201058,
+    "Precision": 0.8333333333333334,
+    "Recall": 0.9259259259259259,
+    "F1": 0.8771929824561403,
+    "AUC": 0.6825396825396826,
+    "Brier": 0.17513744910508364,
+    "PredUpRate": 0.8823529411764706,
+    "TN": 2,
+    "FP": 5,
+    "FN": 2,
+    "TP": 25
+  },
+  "extension_model": "HistGBDT（仅价格特征）",
+  "figures": [
+    "outputs\\figures\\fig00_workflow.png",
+    "outputs\\figures\\fig01_data_coverage.png",
+    "outputs\\figures\\fig02_price_pe10_history.png",
+    "outputs\\figures\\fig03_return_distribution.png",
+    "outputs\\figures\\fig04_macro_trends.png",
+    "outputs\\figures\\fig05_feature_target_corr.png",
+    "outputs\\figures\\fig06_split_walkforward.png",
+    "outputs\\figures\\fig07_model_comparison.png",
+    "outputs\\figures\\fig08_backtest_equity.png",
+    "outputs\\figures\\fig09_rolling_hit_rate.png",
+    "outputs\\figures\\fig10_classifier_diagnostics.png",
+    "outputs\\figures\\fig11_feature_importance.png",
+    "outputs\\figures\\fig12_price_extension.png"
+  ],
+  "runtime_sec": 156.8,
+  "package_versions": {
+    "pandas": "2.2.3",
+    "numpy": "2.5.0"
+  }
+}

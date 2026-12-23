@@ -1,0 +1,2 @@
+﻿scope,n_candidates,test_Sharpe_mean,test_Sharpe_median,test_Sharpe_min,test_Sharpe_max,n_test_beat_v1,base_test_Sharpe,rank_corr_valWF_vs_test,rank_corr_valST_vs_test
+overlay_all,13,0.5585352161410735,0.6035558270408506,0.17101441964572484,0.7925215612550098,1,0.7794366576809587,0.9120879120879121,0.9340659340659341

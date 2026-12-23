@@ -1,0 +1,329 @@
+[data] sample=(1710, 63) train=(1197, 63) val=(256, 63) test=(257, 63)
+[data] val up-rate=0.621, test up-rate=0.654
+
+=== VIF（训练集）===
+ feature_set  n_features  n_inf_vif  max_vif_finite  n_vif_gt10  median_vif
+  curated_v2          14          0            13.6           1         4.1
+  curated_v3          12          0            11.8           1         3.6
+  curated_v1          11          0            11.5           1         2.0
+    v1_price           8          0            46.4           2         6.5
+ price_macro          11          0            47.0           2         4.4
+v1_price_val          12          0            46.6           3         6.6
+     v1_full          18          3           285.1           8         8.0
+    price_v2          16          0          1150.2          10        17.5
+  full_macro          28          8           295.9          18         8.1
+   full_plus          36          8          1339.2          24        13.0
+
+=== 验证集扫描：Ridge 最优（按 val RMSE）===
+ feature_set         label  n_features   param   RMSE     R2  IC_Pearson  IC_Spearman     DA
+ price_macro 价格核心+精选3 (11)          11  100.00 0.0331 0.0835      0.2927       0.2633 0.6328
+  curated_v3     精简z化 (12)          12  100.00 0.0335 0.0624      0.2743       0.2243 0.6172
+    v1_price     v1仅价格 (8)           8  100.00 0.0335 0.0607      0.2702       0.2385 0.6250
+    price_v2     价格v2 (16)          16  100.00 0.0336 0.0569      0.2649       0.2320 0.6016
+  full_macro  全量+精选扩展 (28)          28 1000.00 0.0337 0.0513      0.2694       0.2382 0.6055
+   full_plus   全量+全扩展 (36)          36 1000.00 0.0338 0.0474      0.2654       0.2299 0.5977
+  curated_v2   精简v1+新 (14)          14    0.01 0.0341 0.0292      0.2600       0.1972 0.5820
+  curated_v1     精简v1 (11)          11 1000.00 0.0343 0.0184      0.2460       0.1965 0.5938
+v1_price_val  v1价格+估值 (12)          12 1000.00 0.0343 0.0152      0.2255       0.1703 0.5703
+     v1_full     v1全量 (18)          18 1000.00 0.0344 0.0097      0.2354       0.1838 0.5742
+
+=== 验证集扫描：Logistic 最优（按 val AUC）===
+ feature_set         label  n_features  param  Accuracy  BalancedAccuracy    AUC  Brier  PredUpRate
+  full_macro  全量+精选扩展 (28)          28 10.000    0.6562            0.6228 0.6433 0.2301      0.6680
+   full_plus   全量+全扩展 (36)          36 10.000    0.6328            0.6039 0.6346 0.2334      0.6445
+     v1_full     v1全量 (18)          18  0.100    0.5898            0.5673 0.6105 0.2374      0.6094
+ price_macro 价格核心+精选3 (11)          11  0.030    0.6172            0.5290 0.6058 0.2289      0.8711
+v1_price_val  v1价格+估值 (12)          12  0.300    0.6133            0.5761 0.6027 0.2362      0.6719
+  curated_v3     精简z化 (12)          12  0.010    0.6172            0.5310 0.5971 0.2306      0.8633
+    v1_price     v1仅价格 (8)           8  0.100    0.6250            0.5655 0.5968 0.2318      0.7617
+  curated_v2   精简v1+新 (14)          14 10.000    0.6055            0.5678 0.5950 0.2364      0.6719
+  curated_v1     精简v1 (11)          11  0.003    0.6133            0.5299 0.5929 0.2358      0.8516
+    price_v2     价格v2 (16)          16 10.000    0.6094            0.5589 0.5859 0.2355      0.7227
+
+=== 验证期 walk-forward：Ridge（参数取自上表 val 最优）===
+ feature_set   param   RMSE     R2  IC_Spearman     DA
+ price_macro  100.00 0.0331 0.0828       0.2637 0.6289
+  curated_v3  100.00 0.0334 0.0652       0.2204 0.6016
+    v1_price  100.00 0.0335 0.0604       0.2368 0.6133
+    price_v2  100.00 0.0336 0.0576       0.2318 0.5898
+  full_macro 1000.00 0.0336 0.0570       0.2351 0.6172
+   full_plus 1000.00 0.0336 0.0544       0.2273 0.6055
+  curated_v2    0.01 0.0339 0.0393       0.1868 0.5938
+  curated_v1 1000.00 0.0341 0.0284       0.1909 0.5898
+v1_price_val 1000.00 0.0341 0.0272       0.1637 0.6172
+     v1_full 1000.00 0.0341 0.0268       0.1780 0.6133
+
+=== 验证期 walk-forward：Logistic ===
+ feature_set  param  Accuracy  BalancedAccuracy    AUC  Brier   CAGR  Sharpe   MaxDD  exposure
+  full_macro 10.000    0.6484            0.6044 0.6408 0.2266 0.1160  1.2397 -0.2016    0.7070
+   full_plus 10.000    0.6367            0.5950 0.6323 0.2291 0.1210  1.3339 -0.1313    0.6953
+ price_macro  0.030    0.6172            0.5270 0.6040 0.2290 0.1115  1.0397 -0.2181    0.8789
+     v1_full  0.100    0.6289            0.5807 0.6012 0.2333 0.1256  1.3563 -0.1726    0.7188
+v1_price_val  0.300    0.6406            0.5861 0.5956 0.2330 0.1302  1.3610 -0.1863    0.7461
+    v1_price  0.100    0.6172            0.5551 0.5931 0.2316 0.1216  1.3019 -0.1726    0.7695
+  curated_v3  0.010    0.6211            0.5281 0.5911 0.2307 0.1197  1.1189 -0.2338    0.8906
+  curated_v2 10.000    0.5898            0.5351 0.5868 0.2349 0.1039  1.1301 -0.1502    0.7344
+    price_v2 10.000    0.6211            0.5603 0.5854 0.2345 0.1223  1.2697 -0.1343    0.7656
+  curated_v1  0.003    0.6211            0.5261 0.5820 0.2344 0.1220  1.1316 -0.2338    0.8984
+
+=== 验证集诊断：full_macro 去一特征（Logistic, C=10.00）===
+               variant  n_features  Accuracy  BalancedAccuracy    AUC  Brier
+         drop:val_high          27    0.6406            0.6102 0.6445 0.2301
+     drop:mom_x_pe10rz          27    0.6602            0.6219 0.6442 0.2276
+     drop:ret1_x_vol12          27    0.6562            0.6228 0.6435 0.2297
+              drop:erp          27    0.6562            0.6228 0.6435 0.2301
+         drop:mom_12_1          27    0.6562            0.6228 0.6426 0.2302
+      drop:cpi_chg_12m          27    0.6602            0.6259 0.6425 0.2303
+   drop:earnings_accel          27    0.6484            0.6165 0.6422 0.2310
+     drop:pe10_chg_12m          27    0.6562            0.6208 0.6398 0.2308
+      drop:div_yield_z          27    0.6250            0.5916 0.6339 0.2361
+drop:long_rate_chg_12m          27    0.6094            0.5830 0.6191 0.2367
+
+=== 验证集诊断：模块消融（Logistic）===
+                                AUC                 Accuracy                
+param                          0.1     1.0     10.0     0.1     1.0     10.0
+variant          n_features                                                 
+full_plus        36          0.6283  0.6320  0.6346   0.6250  0.6406  0.6328
+v1_full          18          0.6105  0.6055  0.6042   0.5898  0.5820  0.5742
+v1_full+TECH     26          0.5986  0.6005  0.6001   0.6055  0.5977  0.5938
+v1_full+VALMACRO 28          0.6376  0.6414  0.6433   0.6484  0.6641  0.6562
+
+=== 验证集诊断：price_macro 去一特征（Ridge, alpha=100）===
+          variant   RMSE     R2  IC_Spearman     DA
+drop:drawdown_12m 0.0330 0.0880       0.2635 0.6289
+     drop:ret_12m 0.0331 0.0850       0.2664 0.6367
+  drop:ma_gap_12m 0.0331 0.0845       0.2630 0.6289
+      drop:ret_6m 0.0331 0.0835       0.2609 0.6289
+      drop:vol_6m 0.0331 0.0833       0.2692 0.6250
+drop:ret1_x_vol12 0.0331 0.0828       0.2612 0.6367
+     drop:vol_12m 0.0331 0.0820       0.2616 0.6250
+drop:long_rate_rz 0.0332 0.0809       0.2587 0.6172
+      drop:ret_3m 0.0333 0.0715       0.2354 0.6055
+      drop:cpi_rz 0.0334 0.0676       0.2476 0.6250
+      drop:ret_1m 0.0336 0.0541       0.2265 0.6445
+
+[select] 回归候选=price_macro (Ridge alpha=100.0); 分类候选=full_macro (Logistic C=10.0)
+
+=== 测试集 walk-forward：v1 基线（重算，应与 outputs 一致）===
+feature_set        model   RMSE      R2  IC_Spearman     DA
+       none     HistMean 0.0383 -0.0032      -0.0710 0.6537
+       none         Zero 0.0386 -0.0206          NaN 0.3463
+      price        Ridge 0.0377  0.0274       0.1500 0.6226
+      price RandomForest 0.0382  0.0025       0.1223 0.6226
+      price     HistGBDT 0.0393 -0.0542       0.1084 0.5992
+  price_val        Ridge 0.0380  0.0151       0.1487 0.6031
+  price_val RandomForest 0.0382  0.0045       0.1329 0.6304
+  price_val     HistGBDT 0.0382  0.0049       0.1278 0.6420
+       full        Ridge 0.0385 -0.0139       0.1569 0.6109
+       full RandomForest 0.0383 -0.0018       0.1583 0.5953
+       full     HistGBDT 0.0378  0.0217       0.1259 0.6187
+feature_set        model  Accuracy  BalancedAccuracy    AUC  PredUpRate
+       none     AlwaysUp    0.6537            0.5000 0.5080      1.0000
+      price     Logistic    0.6459            0.5627 0.5945      0.7899
+      price RandomForest    0.5992            0.5270 0.5698      0.7432
+      price     HistGBDT    0.5798            0.5042 0.5330      0.7471
+  price_val     Logistic    0.6265            0.5558 0.5965      0.7471
+  price_val RandomForest    0.6342            0.5485 0.5633      0.7938
+  price_val     HistGBDT    0.5837            0.4781 0.4531      0.8366
+       full     Logistic    0.6304            0.5455 0.5871      0.7899
+       full RandomForest    0.6342            0.5459 0.5883      0.8016
+       full     HistGBDT    0.6226            0.5343 0.5529      0.7977
+
+=== 测试集 walk-forward：入选候选（线性）===
+          task feature_set    model        param   RMSE     R2  IC_Spearman     DA  Accuracy  BalancedAccuracy    AUC  PredUpRate
+    regression price_macro    Ridge  alpha=100.0 0.0373 0.0485       0.1856 0.6226       NaN               NaN    NaN         NaN
+classification price_macro Logistic       C=0.03    NaN    NaN          NaN    NaN    0.6342            0.5327 0.6073      0.8405
+    regression  full_macro    Ridge alpha=1000.0 0.0382 0.0031       0.1872 0.6265       NaN               NaN    NaN         NaN
+classification  full_macro Logistic       C=10.0    NaN    NaN          NaN    NaN    0.6420            0.5360 0.5413      0.8560
+[tree] price_macro / regression / RandomForest: val_best={'max_depth': None, 'min_samples_leaf': 5} val=RMSE=0.0329
+[tree] price_macro / regression / HistGBDT: val_best={'learning_rate': 0.1, 'max_depth': 2, 'max_iter': 200} val=RMSE=0.0324
+[tree] full_macro / classification / RandomForest: val_best={'max_depth': 4, 'min_samples_leaf': 15} val=AUC=0.5937
+[tree] full_macro / classification / HistGBDT: val_best={'learning_rate': 0.05, 'max_depth': 2, 'max_iter': 100} val=AUC=0.5885
+
+=== 测试集 walk-forward：入选候选 + RF/HistGBDT ===
+          task feature_set        model   RMSE      R2  IC_Spearman     DA  Accuracy  BalancedAccuracy    AUC  PredUpRate   CAGR  Sharpe   MaxDD  exposure
+    regression price_macro        Ridge 0.0373  0.0485       0.1856 0.6226       NaN               NaN    NaN         NaN    NaN     NaN     NaN       NaN
+classification price_macro     Logistic    NaN     NaN          NaN    NaN    0.6342            0.5327 0.6073      0.8405 0.0763  0.7453 -0.2566    0.8405
+    regression  full_macro        Ridge 0.0382  0.0031       0.1872 0.6265       NaN               NaN    NaN         NaN    NaN     NaN     NaN       NaN
+classification  full_macro     Logistic    NaN     NaN          NaN    NaN    0.6420            0.5360 0.5413      0.8560 0.0720  0.6730 -0.4009    0.8560
+    regression price_macro RandomForest 0.0378  0.0253       0.2405 0.5875       NaN               NaN    NaN         NaN    NaN     NaN     NaN       NaN
+    regression price_macro     HistGBDT 0.0395 -0.0641       0.1584 0.5992       NaN               NaN    NaN         NaN    NaN     NaN     NaN       NaN
+classification  full_macro RandomForest    NaN     NaN          NaN    NaN    0.6576            0.5769 0.5847      0.7860 0.0926  0.9702 -0.1917    0.7860
+classification  full_macro     HistGBDT    NaN     NaN          NaN    NaN    0.6070            0.5198 0.5397      0.7899 0.0605  0.6229 -0.2065    0.7899
+
+=== 测试集静态测试：入选候选 ===
+          task feature_set        model   RMSE      R2  IC_Spearman     DA  Accuracy  BalancedAccuracy    AUC  PredUpRate
+    regression price_macro        Ridge 0.0372  0.0519       0.1919 0.6148       NaN               NaN    NaN         NaN
+classification price_macro     Logistic    NaN     NaN          NaN    NaN    0.6381            0.5436 0.6110      0.8210
+    regression  full_macro        Ridge 0.0380  0.0129       0.1943 0.6187       NaN               NaN    NaN         NaN
+classification  full_macro     Logistic    NaN     NaN          NaN    NaN    0.6498            0.5419 0.5579      0.8638
+    regression price_macro RandomForest 0.0377  0.0277       0.2461 0.6109       NaN               NaN    NaN         NaN
+    regression price_macro     HistGBDT 0.0383 -0.0034       0.1902 0.6226       NaN               NaN    NaN         NaN
+classification  full_macro RandomForest    NaN     NaN          NaN    NaN    0.6459            0.5918 0.5940      0.7043
+classification  full_macro     HistGBDT    NaN     NaN          NaN    NaN    0.6265            0.5558 0.5440      0.7471
+
+=== 候选最终配置（在候选内按验证集指标选模型）===
+{'regression': {'feature_set': 'price_macro', 'model': 'HistGBDT', 'param': "{'learning_rate': 0.1, 'max_depth': 2, 'max_iter': 200}", 'val': 0.03242590190627266}, 'classification': {'feature_set': 'full_macro', 'model': 'Logistic', 'param': 'C=10.0', 'val': 0.6432600661349931}}
+
+=== 测试集焦点对比（walk-forward）===
+          task                         role        model   RMSE      R2  IC_Spearman     DA  Accuracy  BalancedAccuracy    AUC   CAGR  Sharpe   MaxDD
+    regression                      v1验证集最优     HistGBDT 0.0393 -0.0542       0.1084 0.5992       NaN               NaN    NaN    NaN     NaN     NaN
+    regression               v1同模型基线(Ridge)        Ridge 0.0377  0.0274       0.1500 0.6226       NaN               NaN    NaN    NaN     NaN     NaN
+    regression                  v1同模型基线(RF) RandomForest 0.0382  0.0025       0.1223 0.6226       NaN               NaN    NaN    NaN     NaN     NaN
+    regression                 v1同模型基线(HGB)     HistGBDT 0.0393 -0.0542       0.1084 0.5992       NaN               NaN    NaN    NaN     NaN     NaN
+    regression        候选(price_macro)-Ridge        Ridge 0.0373  0.0485       0.1856 0.6226       NaN               NaN    NaN    NaN     NaN     NaN
+    regression 候选(price_macro)-RandomForest RandomForest 0.0378  0.0253       0.2405 0.5875       NaN               NaN    NaN    NaN     NaN     NaN
+    regression     候选(price_macro)-HistGBDT     HistGBDT 0.0395 -0.0641       0.1584 0.5992       NaN               NaN    NaN    NaN     NaN     NaN
+classification                      v1验证集最优     Logistic    NaN     NaN          NaN    NaN    0.6304            0.5455 0.5871 0.0760  0.7794 -0.2008
+classification                      基线-永远看涨     AlwaysUp    NaN     NaN          NaN    NaN    0.6537            0.5000 0.5080 0.0680  0.5786 -0.5082
+classification            v1同模型基线(Logistic)     Logistic    NaN     NaN          NaN    NaN    0.6304            0.5455 0.5871 0.0760  0.7794 -0.2008
+classification                  v1同模型基线(RF) RandomForest    NaN     NaN          NaN    NaN    0.5992            0.5270 0.5698 0.0679  0.6788 -0.2796
+classification                 v1同模型基线(HGB)     HistGBDT    NaN     NaN          NaN    NaN    0.5837            0.4781 0.4531 0.0478  0.4671 -0.3659
+classification      候选(full_macro)-Logistic     Logistic    NaN     NaN          NaN    NaN    0.6420            0.5360 0.5413 0.0720  0.6730 -0.4009
+classification  候选(full_macro)-RandomForest RandomForest    NaN     NaN          NaN    NaN    0.6576            0.5769 0.5847 0.0926  0.9702 -0.1917
+classification      候选(full_macro)-HistGBDT     HistGBDT    NaN     NaN          NaN    NaN    0.6070            0.5198 0.5397 0.0605  0.6229 -0.2065
+
+=== 显著性检验（测试集；delta=新−旧）===
+          task                                            comparison    metric   delta  ci_low  ci_high  p_boot  dm_stat   dm_p  mcnemar_b  mcnemar_c  mcnemar_p
+    regression         price_macro·HistGBDT vs v1同模型(price·HistGBDT)     dRMSE  0.0002 -0.0013   0.0018   0.837   0.2308 0.8177        NaN        NaN        NaN
+    regression         price_macro·HistGBDT vs v1同模型(price·HistGBDT)       dIC  0.0488 -0.0347   0.1375   0.268   0.2308 0.8177        NaN        NaN        NaN
+    regression price_macro·RandomForest vs v1同模型(price·RandomForest)     dRMSE -0.0004 -0.0017   0.0007   0.501  -0.7027 0.4829        NaN        NaN        NaN
+    regression price_macro·RandomForest vs v1同模型(price·RandomForest)       dIC  0.1178  0.0286   0.2086   0.010  -0.7027 0.4829        NaN        NaN        NaN
+    regression               price_macro·Ridge vs v1同模型(price·Ridge)     dRMSE -0.0004 -0.0010   0.0002   0.158  -1.4529 0.1475        NaN        NaN        NaN
+    regression               price_macro·Ridge vs v1同模型(price·Ridge)       dIC  0.0356 -0.0233   0.0946   0.233  -1.4529 0.1475        NaN        NaN        NaN
+    regression 候选最终(price_macro·HistGBDT) vs v1验证集最优(price·HistGBDT)     dRMSE  0.0002 -0.0013   0.0018   0.837   0.2308 0.8177        NaN        NaN        NaN
+    regression 候选最终(price_macro·HistGBDT) vs v1验证集最优(price·HistGBDT)       dIC  0.0488 -0.0347   0.1375   0.268   0.2308 0.8177        NaN        NaN        NaN
+classification      full_macro·HistGBDT vs v1同模型(price_val·HistGBDT) dAccuracy  0.0241 -0.0272   0.0739   0.395      NaN    NaN       25.0       19.0     0.4514
+classification      full_macro·HistGBDT vs v1同模型(price_val·HistGBDT)     dBAcc  0.0426 -0.0067   0.0942   0.096      NaN    NaN       25.0       19.0     0.4514
+classification      full_macro·HistGBDT vs v1同模型(price_val·HistGBDT)      dAUC  0.0872  0.0331   0.1415   0.000      NaN    NaN       25.0       19.0     0.4514
+classification           full_macro·Logistic vs v1同模型(full·Logistic) dAccuracy  0.0121 -0.0233   0.0506   0.591      NaN    NaN       14.0       11.0     0.6900
+classification           full_macro·Logistic vs v1同模型(full·Logistic)     dBAcc -0.0092 -0.0465   0.0250   0.627      NaN    NaN       14.0       11.0     0.6900
+classification           full_macro·Logistic vs v1同模型(full·Logistic)      dAUC -0.0458 -0.0945   0.0009   0.057      NaN    NaN       14.0       11.0     0.6900
+classification  full_macro·RandomForest vs v1同模型(price·RandomForest) dAccuracy  0.0576  0.0117   0.1051   0.019      NaN    NaN       26.0       11.0     0.0201
+classification  full_macro·RandomForest vs v1同模型(price·RandomForest)     dBAcc  0.0491 -0.0009   0.1012   0.055      NaN    NaN       26.0       11.0     0.0201
+classification  full_macro·RandomForest vs v1同模型(price·RandomForest)      dAUC  0.0151 -0.0225   0.0542   0.423      NaN    NaN       26.0       11.0     0.0201
+classification   候选最终(full_macro·Logistic) vs v1验证集最优(full·Logistic) dAccuracy  0.0121 -0.0233   0.0506   0.591      NaN    NaN       14.0       11.0     0.6900
+classification   候选最终(full_macro·Logistic) vs v1验证集最优(full·Logistic)     dBAcc -0.0092 -0.0465   0.0250   0.627      NaN    NaN       14.0       11.0     0.6900
+classification   候选最终(full_macro·Logistic) vs v1验证集最优(full·Logistic)      dAUC -0.0458 -0.0945   0.0009   0.057      NaN    NaN       14.0       11.0     0.6900
+classification                     候选最终(full_macro·Logistic) vs 永远看涨 dAccuracy -0.0114 -0.0584   0.0350   0.692      NaN    NaN       17.0       20.0     0.7428
+classification                     候选最终(full_macro·Logistic) vs 永远看涨     dBAcc  0.0364 -0.0104   0.0840   0.129      NaN    NaN       17.0       20.0     0.7428
+classification                     候选最终(full_macro·Logistic) vs 永远看涨      dAUC  0.0335 -0.0701   0.1414   0.541      NaN    NaN       17.0       20.0     0.7428
+
+=== 测试集 long-cash 回测（阈值 0.5，单边 10bp）===
+                       role  Accuracy    AUC  exposure   CAGR    Vol  Sharpe   MaxDD  switches
+    候选(full_macro)·Logistic    0.6420 0.5413    0.8560 0.0720 0.1136  0.6730 -0.4009        47
+候选(full_macro)·RandomForest    0.6576 0.5847    0.7860 0.0926 0.0965  0.9702 -0.1917        51
+    候选(full_macro)·HistGBDT    0.6070 0.5397    0.7899 0.0605 0.1033  0.6229 -0.2065        65
+           v1验证集最优(全量·逻辑回归)    0.6304 0.5871    0.7899 0.0760 0.1010  0.7794 -0.2008        71
+                  v1全量·随机森林    0.6342 0.5883    0.8016 0.0792 0.0942  0.8608 -0.1917        41
+              v1全量·HistGBDT    0.6226 0.5529    0.7977 0.0779 0.1001  0.8028 -0.1917        53
+               v1价格+估值·逻辑回归    0.6265 0.5965    0.7471 0.0716 0.0980  0.7573 -0.2099        83
+                 v1仅价格·逻辑回归    0.6459 0.5945    0.7899 0.0788 0.1003  0.8105 -0.2008        75
+                   永远看涨(满仓)    0.6537 0.5080    1.0000 0.0680 0.1289  0.5786 -0.5082         1
+                  买入持有(无成本)       NaN    NaN    1.0000 0.0680 0.1289  0.5789 -0.5082         0
+v1元数据买入持有: {'年化收益(CAGR)': 0.068, '年化波动': 0.1289, 'Sharpe': 0.5789, '最大回撤': -0.5082}
+
+=== 分年度稳定性（测试集）===
+年度 Spearman IC（节选）:
+ series  候选(price_macro·HistGBDT)  候选(price_macro·RandomForest)  候选(price_macro·Ridge)  v1验证集最优(price·HistGBDT)  v1同模型(price·Ridge)
+year                                                                                                                              
+2002                       0.127                        -0.164                 -0.300                    0.118              -0.236
+2003                       0.266                         0.182                  0.517                    0.301               0.510
+2004                      -0.280                        -0.385                 -0.357                    0.105              -0.217
+2005                       0.273                         0.287                  0.168                   -0.137               0.196
+2006                       0.438                         0.636                  0.531                    0.273               0.490
+2007                       0.182                         0.329                 -0.056                    0.018              -0.084
+2008                       0.217                         0.280                  0.406                    0.245               0.273
+2009                       0.280                         0.329                  0.399                    0.308               0.315
+2010                       0.385                         0.266                  0.021                    0.385               0.000
+2011                       0.385                         0.133                 -0.217                   -0.182              -0.315
+2012                       0.378                         0.685                  0.657                    0.322               0.483
+2013                      -0.392                        -0.301                 -0.434                   -0.350              -0.455
+2014                      -0.203                         0.217                 -0.336                   -0.325              -0.350
+2015                       0.261                        -0.042                  0.154                    0.130               0.056
+2016                       0.154                         0.189                  0.322                   -0.042               0.315
+2017                      -0.063                        -0.084                  0.126                    0.081               0.147
+2018                       0.119                        -0.175                  0.014                    0.126               0.063
+2019                      -0.490                        -0.266                 -0.203                   -0.462              -0.315
+2020                       0.280                         0.448                  0.336                    0.112               0.147
+2021                      -0.084                         0.385                  0.259                   -0.420              -0.042
+2022                       0.112                         0.252                  0.014                    0.028               0.035
+2023                      -0.486                        -0.543                 -0.086                   -0.371              -0.371
+[reg] 候选Ridge IC 更高年份: 16/22
+[reg] 候选Ridge RMSE 更低年份: 15/22
+年度 Accuracy（节选）:
+ series  候选(full_macro·HistGBDT)  候选(full_macro·Logistic)  候选(full_macro·RandomForest)  v1验证集最优(full·Logistic)   永远看涨
+year                                                                                                                
+2002                      0.455                    0.455                        0.545                   0.455  0.273
+2003                      0.667                    0.833                        0.833                   0.833  0.833
+2004                      0.417                    0.500                        0.417                   0.417  0.500
+2005                      0.667                    0.667                        0.583                   0.500  0.750
+2006                      0.583                    0.667                        0.500                   0.583  0.750
+2007                      0.583                    0.583                        0.667                   0.417  0.667
+2008                      0.500                    0.417                        0.667                   0.583  0.250
+2009                      0.833                    0.583                        0.917                   0.833  0.833
+2010                      0.667                    0.667                        0.750                   0.667  0.667
+2011                      0.583                    0.667                        0.667                   0.667  0.667
+2012                      0.583                    0.583                        0.583                   0.583  0.583
+2013                      0.917                    0.917                        0.917                   0.917  0.917
+2014                      0.583                    0.667                        0.667                   0.667  0.667
+2015                      0.417                    0.500                        0.500                   0.417  0.417
+2016                      0.667                    0.667                        0.583                   0.667  0.667
+2017                      0.917                    0.917                        0.917                   0.917  0.917
+2018                      0.500                    0.583                        0.417                   0.583  0.500
+2019                      0.750                    0.750                        0.750                   0.583  0.750
+2020                      0.750                    0.667                        0.667                   0.583  0.750
+2021                      0.583                    0.833                        0.833                   0.833  0.833
+2022                      0.250                    0.417                        0.417                   0.500  0.417
+2023                      0.333                    0.500                        0.667                   0.667  0.833
+[clf·HistGBDT] 候选 Accuracy 更高年份: 8/22
+[clf·Logistic] 候选 Accuracy 更高年份: 7/22
+[clf·RandomForest] 候选 Accuracy 更高年份: 13/22
+
+=== 候选入选线性模型标准化系数（训练集）===
+-- regression (price_macro) --
+     feature       label  coef_std
+      ret_1m        1月收益    0.0112
+      ret_3m        3月收益   -0.0056
+      vol_6m       6月波动率   -0.0040
+drawdown_12m       12月回撤   -0.0030
+     ret_12m       12月收益    0.0028
+     vol_12m      12月波动率    0.0024
+      cpi_rz CPI同比10年滚动z   -0.0022
+  ma_gap_12m     12月均线偏离    0.0022
+ret1_x_vol12  1月收益×12月波动    0.0021
+      ret_6m        6月收益    0.0011
+long_rate_rz   长利率10年滚动z   -0.0010
+-- classification (full_macro) --
+          feature         label  coef_std
+           ret_1m          1月收益    0.8323
+   dividend_yield           股息率   -0.6595
+      div_yield_z        股息率扩展z    0.6219
+             pe10          PE10   -0.5427
+     earnings_yoy          盈利同比   -0.5168
+real_earnings_yoy        实际盈利同比    0.4980
+          ret_12m         12月收益    0.4841
+     pe10_chg_12m    PE10 12月变化   -0.4334
+         mom_12_1        12-1动量    0.3162
+     drawdown_12m         12月回撤   -0.3117
+           pe10_z     PE10扩展z分数    0.2910
+           ret_3m          3月收益   -0.2689
+     ret1_x_vol12    1月收益×12月波动   -0.1966
+           ret_6m          6月收益    0.1576
+long_rate_chg_12m      长利率12月变化   -0.1199
+           vol_6m         6月波动率   -0.1081
+     mom_x_pe10rz 12月动量×PE10滚动z    0.1027
+       ma_gap_12m       12月均线偏离   -0.0745
+   earnings_accel        盈利同比加速   -0.0605
+          cpi_yoy         CPI同比   -0.0576
+        real_rate          实际利率    0.0519
+   earnings_yield 盈利收益率(1/PE10)   -0.0339
+        long_rate       10年期长利率   -0.0321
+         val_high        高估值哑变量    0.0258
+      cpi_chg_12m    CPI同比12月变化    0.0226
+              erp     股权风险溢价ERP   -0.0162
+          vol_12m        12月波动率   -0.0097
+real_dividend_yoy        实际股息同比    0.0042
+
+[done] total elapsed = 208.34 s
+results dir: D:\Assignment\2026.9\test01\数据\experiments\d_features\results

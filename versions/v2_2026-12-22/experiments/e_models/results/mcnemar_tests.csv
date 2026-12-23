@@ -1,0 +1,11 @@
+﻿task,candidate,benchmark,cand_Accuracy,bench_Accuracy,b_cand_right_bench_wrong,c_cand_wrong_bench_right,p_value,better,note
+classification,GradientBoosting_price,v1_ref_Logistic_full,0.5758754863813229,0.6303501945525292,17,31,0.05946337525377034,benchmark,0.5 阈值
+classification,LogisticENet_full,v1_ref_Logistic_full,0.6459143968871596,0.6303501945525292,8,4,0.3876953125,candidate,0.5 阈值
+classification,LogisticL1_full,v1_ref_Logistic_full,0.6303501945525292,0.6303501945525292,3,3,1.0,tie,0.5 阈值
+classification,KNN_price_exploratory,v1_ref_Logistic_full,0.642023346303502,0.6303501945525292,20,17,0.7428293587290682,candidate,0.5 阈值
+classification,platt_val@0.5,raw@0.5,0.6653696498054474,0.6303501945525292,26,17,0.2220528201560228,candidate,校准后 0.5 阈值 vs 原始 0.5 阈值
+classification,iso_val@0.5,raw@0.5,0.6653696498054474,0.6303501945525292,25,16,0.21102359760880063,candidate,校准后 0.5 阈值 vs 原始 0.5 阈值
+classification,platt_wfval@0.5,raw@0.5,0.6653696498054474,0.6303501945525292,23,14,0.18774155899882317,candidate,校准后 0.5 阈值 vs 原始 0.5 阈值
+classification,iso_wfval@0.5,raw@0.5,0.6653696498054474,0.6303501945525292,25,16,0.21102359760880063,candidate,校准后 0.5 阈值 vs 原始 0.5 阈值
+classification,platt_val@val_bacc,raw@val_bacc,0.6653696498054474,0.6614785992217899,16,15,1.0,candidate,校准后验证集 bacc 阈值 vs 原始验证集 bacc 阈值
+classification,iso_val@val_bacc,raw@val_bacc,0.5758754863813229,0.6614785992217899,22,44,0.00921048969455458,benchmark,校准后验证集 bacc 阈值 vs 原始验证集 bacc 阈值

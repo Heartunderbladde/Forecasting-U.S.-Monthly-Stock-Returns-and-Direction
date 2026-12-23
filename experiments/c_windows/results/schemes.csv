@@ -1,0 +1,69 @@
+﻿scheme_id,cfg_key,config_label,task,feature_set,model,role,family,family_cn,variant,is_baseline,freq,window_years,start_year,half_life_years,spec,params
+clf_full_HistGBDT__roll24,clf_full_HistGBDT,全量·HistGBDT,classification,full,HistGBDT,主要,window,滚动窗口 vs 扩展窗口,roll24,False,annual,24.0,,,滚动24年·年度重训,"{'learning_rate': 0.03, 'max_depth': 3, 'max_iter': 100}"
+clf_full_HistGBDT__roll36,clf_full_HistGBDT,全量·HistGBDT,classification,full,HistGBDT,主要,window,滚动窗口 vs 扩展窗口,roll36,False,annual,36.0,,,滚动36年·年度重训,"{'learning_rate': 0.03, 'max_depth': 3, 'max_iter': 100}"
+clf_full_HistGBDT__roll48,clf_full_HistGBDT,全量·HistGBDT,classification,full,HistGBDT,主要,window,滚动窗口 vs 扩展窗口,roll48,False,annual,48.0,,,滚动48年·年度重训,"{'learning_rate': 0.03, 'max_depth': 3, 'max_iter': 100}"
+clf_full_HistGBDT__roll60,clf_full_HistGBDT,全量·HistGBDT,classification,full,HistGBDT,主要,window,滚动窗口 vs 扩展窗口,roll60,False,annual,60.0,,,滚动60年·年度重训,"{'learning_rate': 0.03, 'max_depth': 3, 'max_iter': 100}"
+clf_full_HistGBDT__start1946,clf_full_HistGBDT,全量·HistGBDT,classification,full,HistGBDT,主要,start_year,起始年份（丢弃 1946/1970 前样本）,start1946,False,annual,,1946.0,,扩展窗口·1946起·年度重训,"{'learning_rate': 0.03, 'max_depth': 3, 'max_iter': 100}"
+clf_full_HistGBDT__start1970,clf_full_HistGBDT,全量·HistGBDT,classification,full,HistGBDT,主要,start_year,起始年份（丢弃 1946/1970 前样本）,start1970,False,annual,,1970.0,,扩展窗口·1970起·年度重训,"{'learning_rate': 0.03, 'max_depth': 3, 'max_iter': 100}"
+clf_full_HistGBDT__base,clf_full_HistGBDT,全量·HistGBDT,classification,full,HistGBDT,主要,baseline,基线,base,True,annual,,,,扩展窗口·年度重训·1881起·无权重,"{'learning_rate': 0.03, 'max_depth': 3, 'max_iter': 100}"
+clf_full_Logistic__hl10,clf_full_Logistic,全量·Logistic,classification,full,Logistic,主要,weighting,指数衰减样本权重,hl10,False,annual,,,10.0,扩展窗口·指数权重半衰期10年,{'model__C': 0.1}
+clf_full_Logistic__hl20,clf_full_Logistic,全量·Logistic,classification,full,Logistic,主要,weighting,指数衰减样本权重,hl20,False,annual,,,20.0,扩展窗口·指数权重半衰期20年,{'model__C': 0.1}
+clf_full_Logistic__hl30,clf_full_Logistic,全量·Logistic,classification,full,Logistic,主要,weighting,指数衰减样本权重,hl30,False,annual,,,30.0,扩展窗口·指数权重半衰期30年,{'model__C': 0.1}
+clf_full_Logistic__hl40,clf_full_Logistic,全量·Logistic,classification,full,Logistic,主要,weighting,指数衰减样本权重,hl40,False,annual,,,40.0,扩展窗口·指数权重半衰期40年,{'model__C': 0.1}
+clf_full_Logistic__quarter,clf_full_Logistic,全量·Logistic,classification,full,Logistic,主要,retrain,重训频率（季度/半年/年度）,quarter,False,quarterly,,,,扩展窗口·季度重训,{'model__C': 0.1}
+clf_full_Logistic__roll24,clf_full_Logistic,全量·Logistic,classification,full,Logistic,主要,window,滚动窗口 vs 扩展窗口,roll24,False,annual,24.0,,,滚动24年·年度重训,{'model__C': 0.1}
+clf_full_Logistic__roll36,clf_full_Logistic,全量·Logistic,classification,full,Logistic,主要,window,滚动窗口 vs 扩展窗口,roll36,False,annual,36.0,,,滚动36年·年度重训,{'model__C': 0.1}
+clf_full_Logistic__roll48,clf_full_Logistic,全量·Logistic,classification,full,Logistic,主要,window,滚动窗口 vs 扩展窗口,roll48,False,annual,48.0,,,滚动48年·年度重训,{'model__C': 0.1}
+clf_full_Logistic__roll60,clf_full_Logistic,全量·Logistic,classification,full,Logistic,主要,window,滚动窗口 vs 扩展窗口,roll60,False,annual,60.0,,,滚动60年·年度重训,{'model__C': 0.1}
+clf_full_Logistic__semi,clf_full_Logistic,全量·Logistic,classification,full,Logistic,主要,retrain,重训频率（季度/半年/年度）,semi,False,semiannual,,,,扩展窗口·半年重训,{'model__C': 0.1}
+clf_full_Logistic__start1946,clf_full_Logistic,全量·Logistic,classification,full,Logistic,主要,start_year,起始年份（丢弃 1946/1970 前样本）,start1946,False,annual,,1946.0,,扩展窗口·1946起·年度重训,{'model__C': 0.1}
+clf_full_Logistic__start1970,clf_full_Logistic,全量·Logistic,classification,full,Logistic,主要,start_year,起始年份（丢弃 1946/1970 前样本）,start1970,False,annual,,1970.0,,扩展窗口·1970起·年度重训,{'model__C': 0.1}
+clf_full_Logistic__base,clf_full_Logistic,全量·Logistic,classification,full,Logistic,主要,baseline,基线,base,True,annual,,,,扩展窗口·年度重训·1881起·无权重,{'model__C': 0.1}
+clf_price_HistGBDT__roll24,clf_price_HistGBDT,仅价格·HistGBDT,classification,price,HistGBDT,补充,window,滚动窗口 vs 扩展窗口,roll24,False,annual,24.0,,,滚动24年·年度重训,"{'learning_rate': 0.03, 'max_depth': 3, 'max_iter': 200}"
+clf_price_HistGBDT__roll36,clf_price_HistGBDT,仅价格·HistGBDT,classification,price,HistGBDT,补充,window,滚动窗口 vs 扩展窗口,roll36,False,annual,36.0,,,滚动36年·年度重训,"{'learning_rate': 0.03, 'max_depth': 3, 'max_iter': 200}"
+clf_price_HistGBDT__roll48,clf_price_HistGBDT,仅价格·HistGBDT,classification,price,HistGBDT,补充,window,滚动窗口 vs 扩展窗口,roll48,False,annual,48.0,,,滚动48年·年度重训,"{'learning_rate': 0.03, 'max_depth': 3, 'max_iter': 200}"
+clf_price_HistGBDT__roll60,clf_price_HistGBDT,仅价格·HistGBDT,classification,price,HistGBDT,补充,window,滚动窗口 vs 扩展窗口,roll60,False,annual,60.0,,,滚动60年·年度重训,"{'learning_rate': 0.03, 'max_depth': 3, 'max_iter': 200}"
+clf_price_HistGBDT__base,clf_price_HistGBDT,仅价格·HistGBDT,classification,price,HistGBDT,补充,baseline,基线,base,True,annual,,,,扩展窗口·年度重训·1881起·无权重,"{'learning_rate': 0.03, 'max_depth': 3, 'max_iter': 200}"
+clf_price_Logistic__hl10,clf_price_Logistic,仅价格·Logistic,classification,price,Logistic,主要,weighting,指数衰减样本权重,hl10,False,annual,,,10.0,扩展窗口·指数权重半衰期10年,{'model__C': 0.1}
+clf_price_Logistic__hl20,clf_price_Logistic,仅价格·Logistic,classification,price,Logistic,主要,weighting,指数衰减样本权重,hl20,False,annual,,,20.0,扩展窗口·指数权重半衰期20年,{'model__C': 0.1}
+clf_price_Logistic__hl30,clf_price_Logistic,仅价格·Logistic,classification,price,Logistic,主要,weighting,指数衰减样本权重,hl30,False,annual,,,30.0,扩展窗口·指数权重半衰期30年,{'model__C': 0.1}
+clf_price_Logistic__hl40,clf_price_Logistic,仅价格·Logistic,classification,price,Logistic,主要,weighting,指数衰减样本权重,hl40,False,annual,,,40.0,扩展窗口·指数权重半衰期40年,{'model__C': 0.1}
+clf_price_Logistic__roll24,clf_price_Logistic,仅价格·Logistic,classification,price,Logistic,主要,window,滚动窗口 vs 扩展窗口,roll24,False,annual,24.0,,,滚动24年·年度重训,{'model__C': 0.1}
+clf_price_Logistic__roll36,clf_price_Logistic,仅价格·Logistic,classification,price,Logistic,主要,window,滚动窗口 vs 扩展窗口,roll36,False,annual,36.0,,,滚动36年·年度重训,{'model__C': 0.1}
+clf_price_Logistic__roll48,clf_price_Logistic,仅价格·Logistic,classification,price,Logistic,主要,window,滚动窗口 vs 扩展窗口,roll48,False,annual,48.0,,,滚动48年·年度重训,{'model__C': 0.1}
+clf_price_Logistic__roll60,clf_price_Logistic,仅价格·Logistic,classification,price,Logistic,主要,window,滚动窗口 vs 扩展窗口,roll60,False,annual,60.0,,,滚动60年·年度重训,{'model__C': 0.1}
+clf_price_Logistic__base,clf_price_Logistic,仅价格·Logistic,classification,price,Logistic,主要,baseline,基线,base,True,annual,,,,扩展窗口·年度重训·1881起·无权重,{'model__C': 0.1}
+reg_full_HistGBDT__roll24,reg_full_HistGBDT,全量·HistGBDT,regression,full,HistGBDT,补充,window,滚动窗口 vs 扩展窗口,roll24,False,annual,24.0,,,滚动24年·年度重训,"{'learning_rate': 0.03, 'max_depth': 2, 'max_iter': 100}"
+reg_full_HistGBDT__roll36,reg_full_HistGBDT,全量·HistGBDT,regression,full,HistGBDT,补充,window,滚动窗口 vs 扩展窗口,roll36,False,annual,36.0,,,滚动36年·年度重训,"{'learning_rate': 0.03, 'max_depth': 2, 'max_iter': 100}"
+reg_full_HistGBDT__roll48,reg_full_HistGBDT,全量·HistGBDT,regression,full,HistGBDT,补充,window,滚动窗口 vs 扩展窗口,roll48,False,annual,48.0,,,滚动48年·年度重训,"{'learning_rate': 0.03, 'max_depth': 2, 'max_iter': 100}"
+reg_full_HistGBDT__roll60,reg_full_HistGBDT,全量·HistGBDT,regression,full,HistGBDT,补充,window,滚动窗口 vs 扩展窗口,roll60,False,annual,60.0,,,滚动60年·年度重训,"{'learning_rate': 0.03, 'max_depth': 2, 'max_iter': 100}"
+reg_full_HistGBDT__start1946,reg_full_HistGBDT,全量·HistGBDT,regression,full,HistGBDT,补充,start_year,起始年份（丢弃 1946/1970 前样本）,start1946,False,annual,,1946.0,,扩展窗口·1946起·年度重训,"{'learning_rate': 0.03, 'max_depth': 2, 'max_iter': 100}"
+reg_full_HistGBDT__start1970,reg_full_HistGBDT,全量·HistGBDT,regression,full,HistGBDT,补充,start_year,起始年份（丢弃 1946/1970 前样本）,start1970,False,annual,,1970.0,,扩展窗口·1970起·年度重训,"{'learning_rate': 0.03, 'max_depth': 2, 'max_iter': 100}"
+reg_full_HistGBDT__base,reg_full_HistGBDT,全量·HistGBDT,regression,full,HistGBDT,补充,baseline,基线,base,True,annual,,,,扩展窗口·年度重训·1881起·无权重,"{'learning_rate': 0.03, 'max_depth': 2, 'max_iter': 100}"
+reg_full_Ridge__hl10,reg_full_Ridge,全量·Ridge,regression,full,Ridge,主要,weighting,指数衰减样本权重,hl10,False,annual,,,10.0,扩展窗口·指数权重半衰期10年,{'model__alpha': 100.0}
+reg_full_Ridge__hl20,reg_full_Ridge,全量·Ridge,regression,full,Ridge,主要,weighting,指数衰减样本权重,hl20,False,annual,,,20.0,扩展窗口·指数权重半衰期20年,{'model__alpha': 100.0}
+reg_full_Ridge__hl30,reg_full_Ridge,全量·Ridge,regression,full,Ridge,主要,weighting,指数衰减样本权重,hl30,False,annual,,,30.0,扩展窗口·指数权重半衰期30年,{'model__alpha': 100.0}
+reg_full_Ridge__hl40,reg_full_Ridge,全量·Ridge,regression,full,Ridge,主要,weighting,指数衰减样本权重,hl40,False,annual,,,40.0,扩展窗口·指数权重半衰期40年,{'model__alpha': 100.0}
+reg_full_Ridge__quarter,reg_full_Ridge,全量·Ridge,regression,full,Ridge,主要,retrain,重训频率（季度/半年/年度）,quarter,False,quarterly,,,,扩展窗口·季度重训,{'model__alpha': 100.0}
+reg_full_Ridge__roll24,reg_full_Ridge,全量·Ridge,regression,full,Ridge,主要,window,滚动窗口 vs 扩展窗口,roll24,False,annual,24.0,,,滚动24年·年度重训,{'model__alpha': 100.0}
+reg_full_Ridge__roll36,reg_full_Ridge,全量·Ridge,regression,full,Ridge,主要,window,滚动窗口 vs 扩展窗口,roll36,False,annual,36.0,,,滚动36年·年度重训,{'model__alpha': 100.0}
+reg_full_Ridge__roll48,reg_full_Ridge,全量·Ridge,regression,full,Ridge,主要,window,滚动窗口 vs 扩展窗口,roll48,False,annual,48.0,,,滚动48年·年度重训,{'model__alpha': 100.0}
+reg_full_Ridge__roll60,reg_full_Ridge,全量·Ridge,regression,full,Ridge,主要,window,滚动窗口 vs 扩展窗口,roll60,False,annual,60.0,,,滚动60年·年度重训,{'model__alpha': 100.0}
+reg_full_Ridge__semi,reg_full_Ridge,全量·Ridge,regression,full,Ridge,主要,retrain,重训频率（季度/半年/年度）,semi,False,semiannual,,,,扩展窗口·半年重训,{'model__alpha': 100.0}
+reg_full_Ridge__base,reg_full_Ridge,全量·Ridge,regression,full,Ridge,主要,baseline,基线,base,True,annual,,,,扩展窗口·年度重训·1881起·无权重,{'model__alpha': 100.0}
+reg_price_HistGBDT__roll24,reg_price_HistGBDT,仅价格·HistGBDT,regression,price,HistGBDT,主要,window,滚动窗口 vs 扩展窗口,roll24,False,annual,24.0,,,滚动24年·年度重训,"{'learning_rate': 0.1, 'max_depth': 2, 'max_iter': 200}"
+reg_price_HistGBDT__roll36,reg_price_HistGBDT,仅价格·HistGBDT,regression,price,HistGBDT,主要,window,滚动窗口 vs 扩展窗口,roll36,False,annual,36.0,,,滚动36年·年度重训,"{'learning_rate': 0.1, 'max_depth': 2, 'max_iter': 200}"
+reg_price_HistGBDT__roll48,reg_price_HistGBDT,仅价格·HistGBDT,regression,price,HistGBDT,主要,window,滚动窗口 vs 扩展窗口,roll48,False,annual,48.0,,,滚动48年·年度重训,"{'learning_rate': 0.1, 'max_depth': 2, 'max_iter': 200}"
+reg_price_HistGBDT__roll60,reg_price_HistGBDT,仅价格·HistGBDT,regression,price,HistGBDT,主要,window,滚动窗口 vs 扩展窗口,roll60,False,annual,60.0,,,滚动60年·年度重训,"{'learning_rate': 0.1, 'max_depth': 2, 'max_iter': 200}"
+reg_price_HistGBDT__base,reg_price_HistGBDT,仅价格·HistGBDT,regression,price,HistGBDT,主要,baseline,基线,base,True,annual,,,,扩展窗口·年度重训·1881起·无权重,"{'learning_rate': 0.1, 'max_depth': 2, 'max_iter': 200}"
+reg_price_Ridge__hl10,reg_price_Ridge,仅价格·Ridge,regression,price,Ridge,补充（起始年必需）,weighting,指数衰减样本权重,hl10,False,annual,,,10.0,扩展窗口·指数权重半衰期10年,{'model__alpha': 100.0}
+reg_price_Ridge__hl20,reg_price_Ridge,仅价格·Ridge,regression,price,Ridge,补充（起始年必需）,weighting,指数衰减样本权重,hl20,False,annual,,,20.0,扩展窗口·指数权重半衰期20年,{'model__alpha': 100.0}
+reg_price_Ridge__hl30,reg_price_Ridge,仅价格·Ridge,regression,price,Ridge,补充（起始年必需）,weighting,指数衰减样本权重,hl30,False,annual,,,30.0,扩展窗口·指数权重半衰期30年,{'model__alpha': 100.0}
+reg_price_Ridge__hl40,reg_price_Ridge,仅价格·Ridge,regression,price,Ridge,补充（起始年必需）,weighting,指数衰减样本权重,hl40,False,annual,,,40.0,扩展窗口·指数权重半衰期40年,{'model__alpha': 100.0}
+reg_price_Ridge__roll24,reg_price_Ridge,仅价格·Ridge,regression,price,Ridge,补充（起始年必需）,window,滚动窗口 vs 扩展窗口,roll24,False,annual,24.0,,,滚动24年·年度重训,{'model__alpha': 100.0}
+reg_price_Ridge__roll36,reg_price_Ridge,仅价格·Ridge,regression,price,Ridge,补充（起始年必需）,window,滚动窗口 vs 扩展窗口,roll36,False,annual,36.0,,,滚动36年·年度重训,{'model__alpha': 100.0}
+reg_price_Ridge__roll48,reg_price_Ridge,仅价格·Ridge,regression,price,Ridge,补充（起始年必需）,window,滚动窗口 vs 扩展窗口,roll48,False,annual,48.0,,,滚动48年·年度重训,{'model__alpha': 100.0}
+reg_price_Ridge__roll60,reg_price_Ridge,仅价格·Ridge,regression,price,Ridge,补充（起始年必需）,window,滚动窗口 vs 扩展窗口,roll60,False,annual,60.0,,,滚动60年·年度重训,{'model__alpha': 100.0}
+reg_price_Ridge__start1946,reg_price_Ridge,仅价格·Ridge,regression,price,Ridge,补充（起始年必需）,start_year,起始年份（丢弃 1946/1970 前样本）,start1946,False,annual,,1946.0,,扩展窗口·1946起·年度重训,{'model__alpha': 100.0}
+reg_price_Ridge__start1970,reg_price_Ridge,仅价格·Ridge,regression,price,Ridge,补充（起始年必需）,start_year,起始年份（丢弃 1946/1970 前样本）,start1970,False,annual,,1970.0,,扩展窗口·1970起·年度重训,{'model__alpha': 100.0}
+reg_price_Ridge__base,reg_price_Ridge,仅价格·Ridge,regression,price,Ridge,补充（起始年必需）,baseline,基线,base,True,annual,,,,扩展窗口·年度重训·1881起·无权重,{'model__alpha': 100.0}

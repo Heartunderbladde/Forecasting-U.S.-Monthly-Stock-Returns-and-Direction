@@ -1,0 +1,701 @@
+{
+  "track": "e_models",
+  "runtime_sec": 298.1,
+  "environment": {
+    "python": "3.13.3",
+    "sklearn": "1.9.0",
+    "numpy": "2.5.0",
+    "pandas": "2.2.3"
+  },
+  "seed": 42,
+  "sample": {
+    "start": "1881-01-01",
+    "end": "2023-06-01",
+    "months": 1710,
+    "train": 1197,
+    "val": 256,
+    "test": 257,
+    "test_up_rate": 0.6536964980544747,
+    "val_up_rate": 0.62109375
+  },
+  "selection_rule": {
+    "regression": "训练集拟合；验证集小网格选参（RMSE 最小）；按验证集最优 RMSE 取 top3 做 WF 测试；另按预注册稳健损失/缩尾对照测试 Huber 与 Ridge/HistGBDT 缩尾。",
+    "classification": "训练集拟合；验证集小网格选参（AUC 最大）；按验证集最优 AUC 取 top3 做 WF 测试；price·KNN 列第4，仅作探索性补充并标注不可直接采纳。",
+    "leakage": "标准化器/目标标准化器在 Pipeline/TransformedTargetRegressor 内仅用训练折拟合；缩尾阈值每折由训练折标签计算；校准器只用 2002-02 之前验证标签拟合；测试集不参与选参/选阈值/选特征。"
+  },
+  "grids": {
+    "regression": {
+      "ElasticNet": {
+        "n_grid": 18,
+        "params": {
+          "model__alpha": [
+            0.001,
+            0.01,
+            0.03,
+            0.1,
+            0.3,
+            1.0
+          ],
+          "model__l1_ratio": [
+            0.1,
+            0.5,
+            0.9
+          ]
+        }
+      },
+      "Lasso": {
+        "n_grid": 6,
+        "params": {
+          "model__alpha": [
+            0.0001,
+            0.0003,
+            0.001,
+            0.003,
+            0.01,
+            0.03
+          ]
+        }
+      },
+      "Huber": {
+        "n_grid": 20,
+        "params": {
+          "model__alpha": [
+            0.0001,
+            0.1,
+            1.0,
+            10.0,
+            100.0,
+            300.0,
+            1000.0,
+            3000.0,
+            10000.0,
+            30000.0
+          ],
+          "model__epsilon": [
+            1.35,
+            1.5
+          ]
+        }
+      },
+      "ExtraTrees": {
+        "n_grid": 9,
+        "params": {
+          "max_depth": [
+            4,
+            8,
+            null
+          ],
+          "min_samples_leaf": [
+            5,
+            15,
+            30
+          ]
+        }
+      },
+      "GradientBoosting": {
+        "n_grid": 36,
+        "params": {
+          "learning_rate": [
+            0.03,
+            0.05,
+            0.1
+          ],
+          "max_depth": [
+            2,
+            3
+          ],
+          "min_samples_leaf": [
+            10,
+            20,
+            30
+          ],
+          "n_estimators": [
+            100,
+            200
+          ]
+        }
+      },
+      "AdaBoost": {
+        "n_grid": 6,
+        "params": {
+          "learning_rate": [
+            0.05,
+            0.1,
+            0.5
+          ],
+          "loss": [
+            "linear",
+            "square"
+          ]
+        }
+      },
+      "MLP": {
+        "n_grid": 6,
+        "params": {
+          "regressor__model__hidden_layer_sizes": [
+            [
+              16
+            ],
+            [
+              32,
+              16
+            ]
+          ],
+          "regressor__model__alpha": [
+            0.1,
+            1.0,
+            10.0
+          ]
+        }
+      },
+      "SVR": {
+        "n_grid": 48,
+        "params": {
+          "regressor__model__C": [
+            0.5,
+            1.0,
+            2.0,
+            5.0
+          ],
+          "regressor__model__epsilon": [
+            0.1,
+            0.2,
+            0.3
+          ],
+          "regressor__model__gamma": [
+            "scale",
+            0.003,
+            0.005,
+            0.01
+          ]
+        }
+      },
+      "KNN": {
+        "n_grid": 6,
+        "params": {
+          "model__n_neighbors": [
+            50,
+            100,
+            200
+          ],
+          "model__weights": [
+            "uniform",
+            "distance"
+          ]
+        }
+      }
+    },
+    "classification": {
+      "LogisticL1": {
+        "n_grid": 4,
+        "params": {
+          "model__C": [
+            0.01,
+            0.1,
+            1.0,
+            10.0
+          ]
+        }
+      },
+      "LogisticENet": {
+        "n_grid": 4,
+        "params": {
+          "model__C": [
+            0.01,
+            0.1,
+            1.0,
+            10.0
+          ]
+        }
+      },
+      "ExtraTrees": {
+        "n_grid": 9,
+        "params": {
+          "max_depth": [
+            4,
+            8,
+            null
+          ],
+          "min_samples_leaf": [
+            5,
+            15,
+            30
+          ]
+        }
+      },
+      "GradientBoosting": {
+        "n_grid": 18,
+        "params": {
+          "learning_rate": [
+            0.03,
+            0.05,
+            0.1
+          ],
+          "max_depth": [
+            2,
+            3
+          ],
+          "min_samples_leaf": [
+            10,
+            20,
+            30
+          ]
+        }
+      },
+      "AdaBoost": {
+        "n_grid": 6,
+        "params": {
+          "learning_rate": [
+            0.05,
+            0.1,
+            0.5
+          ],
+          "estimator__max_depth": [
+            1,
+            2
+          ]
+        }
+      },
+      "MLP": {
+        "n_grid": 6,
+        "params": {
+          "model__hidden_layer_sizes": [
+            [
+              16
+            ],
+            [
+              32,
+              16
+            ]
+          ],
+          "model__alpha": [
+            0.1,
+            1.0,
+            10.0
+          ]
+        }
+      },
+      "KNN": {
+        "n_grid": 14,
+        "params": {
+          "model__n_neighbors": [
+            25,
+            50,
+            75,
+            100,
+            150,
+            200,
+            300
+          ],
+          "model__weights": [
+            "uniform",
+            "distance"
+          ]
+        }
+      },
+      "SVC": {
+        "n_grid": 12,
+        "params": {
+          "model__C": [
+            0.01,
+            0.1,
+            1.0
+          ],
+          "model__gamma": [
+            "scale",
+            0.005,
+            0.01,
+            0.02
+          ]
+        }
+      }
+    }
+  },
+  "top_reg_by_val": [
+    {
+      "task": "regression",
+      "feature_set": "price",
+      "model": "GradientBoosting",
+      "params": "{'learning_rate': 0.1, 'max_depth': 3, 'min_samples_leaf': 30, 'n_estimators': 200}",
+      "n_grid": 36,
+      "screen_time_s": 17.53,
+      "RMSE": 0.03257095514272875,
+      "MAE": 0.024482243846582444,
+      "R2": 0.11361825172002804,
+      "IC_Pearson": 0.3519520619174756,
+      "IC_Spearman": 0.2941187304790144,
+      "DA": 0.6328125
+    },
+    {
+      "task": "regression",
+      "feature_set": "price",
+      "model": "SVR",
+      "params": "{'regressor__model__C': 2.0, 'regressor__model__epsilon': 0.3, 'regressor__model__gamma': 0.003}",
+      "n_grid": 48,
+      "screen_time_s": 4.81,
+      "RMSE": 0.03338424144597845,
+      "MAE": 0.024739704780102463,
+      "R2": 0.0688002701790208,
+      "IC_Pearson": 0.26380427085236186,
+      "IC_Spearman": 0.23914368276493475,
+      "DA": 0.61328125
+    },
+    {
+      "task": "regression",
+      "feature_set": "price",
+      "model": "Huber",
+      "params": "{'model__alpha': 1000.0, 'model__epsilon': 1.35}",
+      "n_grid": 20,
+      "screen_time_s": 0.43,
+      "RMSE": 0.033397367871618816,
+      "MAE": 0.02476054945351624,
+      "R2": 0.06806784514621833,
+      "IC_Pearson": 0.26507150779191124,
+      "IC_Spearman": 0.24641508354314484,
+      "DA": 0.62890625
+    }
+  ],
+  "top_clf_by_val": [
+    {
+      "task": "classification",
+      "feature_set": "price",
+      "model": "GradientBoosting",
+      "params": "{'learning_rate': 0.05, 'max_depth': 2, 'min_samples_leaf': 10}",
+      "n_grid": 18,
+      "screen_time_s": 12.9,
+      "Accuracy": 0.59765625,
+      "BalancedAccuracy": 0.5615314789599948,
+      "Precision": 0.6647058823529411,
+      "Recall": 0.710691823899371,
+      "F1": 0.6869300911854104,
+      "AUC": 0.606399533164754,
+      "Brier": 0.2336966327079773,
+      "PredUpRate": 0.6640625,
+      "TN": 40,
+      "FP": 57,
+      "FN": 46,
+      "TP": 113
+    },
+    {
+      "task": "classification",
+      "feature_set": "full",
+      "model": "LogisticENet",
+      "params": "{'model__C': 0.1}",
+      "n_grid": 4,
+      "screen_time_s": 0.21,
+      "Accuracy": 0.59765625,
+      "BalancedAccuracy": 0.5595214938727874,
+      "Precision": 0.6627906976744186,
+      "Recall": 0.7169811320754716,
+      "F1": 0.6888217522658611,
+      "AUC": 0.6058484082214874,
+      "Brier": 0.23359325993373062,
+      "PredUpRate": 0.671875,
+      "TN": 39,
+      "FP": 58,
+      "FN": 45,
+      "TP": 114
+    },
+    {
+      "task": "classification",
+      "feature_set": "full",
+      "model": "LogisticL1",
+      "params": "{'model__C': 1.0}",
+      "n_grid": 4,
+      "screen_time_s": 0.16,
+      "Accuracy": 0.5859375,
+      "BalancedAccuracy": 0.5681773973935031,
+      "Precision": 0.6754966887417219,
+      "Recall": 0.6415094339622641,
+      "F1": 0.6580645161290323,
+      "AUC": 0.6045516436490954,
+      "Brier": 0.24093131634838752,
+      "PredUpRate": 0.58984375,
+      "TN": 48,
+      "FP": 49,
+      "FN": 57,
+      "TP": 102
+    }
+  ],
+  "sanity_checks": [
+    {
+      "key": "v1_ref_HistGBDT_price",
+      "metric": "RMSE",
+      "ours": 0.03927498628499189,
+      "v1_output": 0.0392749862849918,
+      "abs_diff": 9.020562075079397e-17
+    },
+    {
+      "key": "v1_ref_HistGBDT_price",
+      "metric": "R2",
+      "ours": -0.05417736507608528,
+      "v1_output": -0.0541773650760852,
+      "abs_diff": 8.326672684688674e-17
+    },
+    {
+      "key": "v1_ref_HistGBDT_price",
+      "metric": "IC_Spearman",
+      "ours": 0.10844016565410783,
+      "v1_output": 0.1084401656541078,
+      "abs_diff": 2.7755575615628914e-17
+    },
+    {
+      "key": "v1_ref_HistGBDT_price",
+      "metric": "DA",
+      "ours": 0.5992217898832685,
+      "v1_output": 0.5992217898832685,
+      "abs_diff": 0.0
+    },
+    {
+      "key": "v1_ref_Ridge_price",
+      "metric": "RMSE",
+      "ours": 0.03772486517297227,
+      "v1_output": 0.0377248651729722,
+      "abs_diff": 6.938893903907228e-17
+    },
+    {
+      "key": "v1_ref_Ridge_price",
+      "metric": "R2",
+      "ours": 0.02739388566411538,
+      "v1_output": 0.0273938856641153,
+      "abs_diff": 7.979727989493313e-17
+    },
+    {
+      "key": "v1_ref_Ridge_price",
+      "metric": "IC_Spearman",
+      "ours": 0.14999420301330196,
+      "v1_output": 0.1499942030133019,
+      "abs_diff": 5.551115123125783e-17
+    },
+    {
+      "key": "v1_ref_Ridge_price",
+      "metric": "DA",
+      "ours": 0.622568093385214,
+      "v1_output": 0.622568093385214,
+      "abs_diff": 0.0
+    },
+    {
+      "key": "v1_ref_Logistic_full",
+      "metric": "Accuracy",
+      "ours": 0.6303501945525292,
+      "v1_output": 0.6303501945525292,
+      "abs_diff": 0.0
+    },
+    {
+      "key": "v1_ref_Logistic_full",
+      "metric": "BalancedAccuracy",
+      "ours": 0.545545746388443,
+      "v1_output": 0.545545746388443,
+      "abs_diff": 0.0
+    },
+    {
+      "key": "v1_ref_Logistic_full",
+      "metric": "AUC",
+      "ours": 0.5870786516853933,
+      "v1_output": 0.5870786516853933,
+      "abs_diff": 0.0
+    },
+    {
+      "key": "v1_ref_Logistic_full",
+      "metric": "Brier",
+      "ours": 0.22830110314342655,
+      "v1_output": 0.2283011031434265,
+      "abs_diff": 5.551115123125783e-17
+    }
+  ],
+  "max_prob_diff_vs_v1_logistic": 6.938893903907228e-17,
+  "calibration_summary": [
+    {
+      "version": "raw",
+      "fit_data": "none",
+      "val_ref": "static",
+      "note": "未校准（v1 full·Logistic）",
+      "val_AUC": 0.6104519224534787,
+      "val_Brier": 0.23741700596498763,
+      "val_thr_bacc": 0.475,
+      "val_thr_acc": 0.35,
+      "test_Brier": 0.22830110314342655,
+      "test_AUC": 0.5870786516853933,
+      "test_Accuracy_0.5": 0.6303501945525292,
+      "test_BalancedAccuracy_0.5": 0.545545746388443,
+      "test_PredUpRate_0.5": 0.7898832684824902,
+      "test_CAGR_0.5": 0.07603234620707222,
+      "test_Sharpe_0.5": 0.7794366576809587,
+      "test_MaxDD_0.5": -0.2008497487071762,
+      "test_exposure_0.5": 0.7898832684824902,
+      "test_switches_0.5": 71,
+      "test_Accuracy_valbacc": 0.6614785992217899,
+      "test_BalancedAccuracy_valbacc": 0.564071696094168,
+      "test_PredUpRate_valbacc": 0.8365758754863813,
+      "test_CAGR_valbacc": 0.0865860583346334,
+      "test_Sharpe_valbacc": 0.8618320364833559,
+      "test_MaxDD_valbacc": -0.20084974870717598,
+      "test_exposure_valbacc": 0.8365758754863813,
+      "test_switches_valbacc": 57,
+      "test_Accuracy_valacc": 0.669260700389105,
+      "test_BalancedAccuracy_valacc": 0.5330390583199571,
+      "test_PredUpRate_valacc": 0.953307392996109,
+      "test_CAGR_valacc": 0.0826450478782117,
+      "test_Sharpe_valacc": 0.7170152945048882,
+      "test_MaxDD_valacc": -0.3987309373963398
+    },
+    {
+      "version": "platt_val",
+      "fit_data": "val_static",
+      "val_ref": "static",
+      "note": "Platt on logit(p)，拟合于 train→val 静态验证预测",
+      "val_AUC": 0.6104519224534787,
+      "val_Brier": 0.22618769901034236,
+      "val_thr_bacc": 0.5,
+      "val_thr_acc": 0.5,
+      "test_Brier": 0.22043479217576148,
+      "test_AUC": 0.5870786516853933,
+      "test_Accuracy_0.5": 0.6653696498054474,
+      "test_BalancedAccuracy_0.5": 0.5274210807918673,
+      "test_PredUpRate_0.5": 0.9571984435797666,
+      "test_CAGR_0.5": 0.07683200898055231,
+      "test_Sharpe_0.5": 0.6614376163600643,
+      "test_MaxDD_0.5": -0.3987309373963398,
+      "test_exposure_0.5": 0.9571984435797666,
+      "test_switches_0.5": 21,
+      "test_Accuracy_valbacc": 0.6653696498054474,
+      "test_BalancedAccuracy_valbacc": 0.5274210807918673,
+      "test_PredUpRate_valbacc": 0.9571984435797666,
+      "test_CAGR_valbacc": 0.07683200898055231,
+      "test_Sharpe_valbacc": 0.6614376163600643,
+      "test_MaxDD_valbacc": -0.3987309373963398,
+      "test_exposure_valbacc": 0.9571984435797666,
+      "test_switches_valbacc": 21,
+      "test_Accuracy_valacc": 0.6653696498054474,
+      "test_BalancedAccuracy_valacc": 0.5274210807918673,
+      "test_PredUpRate_valacc": 0.9571984435797666,
+      "test_CAGR_valacc": 0.07683200898055231,
+      "test_Sharpe_valacc": 0.6614376163600643,
+      "test_MaxDD_valacc": -0.3987309373963398
+    },
+    {
+      "version": "iso_val",
+      "fit_data": "val_static",
+      "val_ref": "static",
+      "note": "Isotonic，拟合于 train→val 静态验证预测",
+      "val_AUC": 0.6457887570511573,
+      "val_Brier": 0.21589896740641273,
+      "val_thr_bacc": 0.625,
+      "val_thr_acc": 0.35,
+      "test_Brier": 0.2225267806697873,
+      "test_AUC": 0.5861088817549492,
+      "test_Accuracy_0.5": 0.6653696498054474,
+      "test_BalancedAccuracy_0.5": 0.5300628678437667,
+      "test_PredUpRate_0.5": 0.9494163424124513,
+      "test_CAGR_0.5": 0.0819700901494631,
+      "test_Sharpe_0.5": 0.7118951035207902,
+      "test_MaxDD_0.5": -0.3987309373963399,
+      "test_exposure_0.5": 0.9494163424124513,
+      "test_switches_0.5": 23,
+      "test_Accuracy_valbacc": 0.5758754863813229,
+      "test_BalancedAccuracy_valbacc": 0.5567148207597645,
+      "test_PredUpRate_valbacc": 0.5797665369649806,
+      "test_CAGR_valbacc": 0.056502128590365075,
+      "test_Sharpe_valbacc": 0.6648559814178548,
+      "test_MaxDD_valbacc": -0.1917091900051986,
+      "test_exposure_valbacc": 0.5797665369649806,
+      "test_switches_valbacc": 109,
+      "test_Accuracy_valacc": 0.669260700389105,
+      "test_BalancedAccuracy_valacc": 0.5303972712680578,
+      "test_PredUpRate_valacc": 0.9610894941634242,
+      "test_CAGR_valacc": 0.0774774567724954,
+      "test_Sharpe_valacc": 0.6664476192020459,
+      "test_MaxDD_valacc": -0.3909650078187532
+    },
+    {
+      "version": "platt_wfval",
+      "fit_data": "val_period_wf",
+      "val_ref": "wf_val",
+      "note": "Platt on logit(p)，拟合于验证期（1980-10–2002-01）扩展窗口 WF 预测（仅用测试前数据）",
+      "val_AUC": 0.6012448939894962,
+      "val_Brier": 0.22845870704780485,
+      "val_thr_bacc": 0.575,
+      "val_thr_acc": 0.5,
+      "test_Brier": 0.22102438035140434,
+      "test_AUC": 0.5870786516853933,
+      "test_Accuracy_0.5": 0.6653696498054474,
+      "test_BalancedAccuracy_0.5": 0.5353464419475655,
+      "test_PredUpRate_0.5": 0.933852140077821,
+      "test_CAGR_0.5": 0.07920179705854613,
+      "test_Sharpe_0.5": 0.7073941395913877,
+      "test_MaxDD_0.5": -0.40091567176948073,
+      "test_exposure_0.5": 0.933852140077821,
+      "test_switches_0.5": 25,
+      "test_Accuracy_valbacc": 0.642023346303502,
+      "test_BalancedAccuracy_valbacc": 0.5491907437132156,
+      "test_PredUpRate_valbacc": 0.8171206225680934,
+      "test_CAGR_valbacc": 0.07812196157507745,
+      "test_Sharpe_valbacc": 0.7920625192271972,
+      "test_MaxDD_valbacc": -0.20084974870717587,
+      "test_exposure_valbacc": 0.8171206225680934,
+      "test_switches_valbacc": 63,
+      "test_Accuracy_valacc": 0.6653696498054474,
+      "test_BalancedAccuracy_valacc": 0.5353464419475655,
+      "test_PredUpRate_valacc": 0.933852140077821,
+      "test_CAGR_valacc": 0.07920179705854613,
+      "test_Sharpe_valacc": 0.7073941395913877,
+      "test_MaxDD_valacc": -0.40091567176948073
+    },
+    {
+      "version": "iso_wfval",
+      "fit_data": "val_period_wf",
+      "val_ref": "wf_val",
+      "note": "Isotonic，拟合于验证期扩展窗口 WF 预测（仅用测试前数据）",
+      "val_AUC": 0.6312001556117487,
+      "val_Brier": 0.21948183834347673,
+      "val_thr_bacc": 0.525,
+      "val_thr_acc": 0.3,
+      "test_Brier": 0.22281056531285237,
+      "test_AUC": 0.5748394863563404,
+      "test_Accuracy_0.5": 0.6653696498054474,
+      "test_BalancedAccuracy_0.5": 0.5300628678437667,
+      "test_PredUpRate_0.5": 0.9494163424124513,
+      "test_CAGR_0.5": 0.0819700901494631,
+      "test_Sharpe_0.5": 0.7118951035207902,
+      "test_MaxDD_0.5": -0.3987309373963399,
+      "test_exposure_0.5": 0.9494163424124513,
+      "test_switches_0.5": 23,
+      "test_Accuracy_valbacc": 0.642023346303502,
+      "test_BalancedAccuracy_valbacc": 0.5491907437132156,
+      "test_PredUpRate_valbacc": 0.8171206225680934,
+      "test_CAGR_valbacc": 0.07812196157507745,
+      "test_Sharpe_valbacc": 0.7920625192271972,
+      "test_MaxDD_valbacc": -0.20084974870717587,
+      "test_exposure_valbacc": 0.8171206225680934,
+      "test_switches_valbacc": 63,
+      "test_Accuracy_valacc": 0.6653696498054474,
+      "test_BalancedAccuracy_valacc": 0.5300628678437667,
+      "test_PredUpRate_valacc": 0.9494163424124513,
+      "test_CAGR_valacc": 0.0819700901494631,
+      "test_Sharpe_valacc": 0.7118951035207902,
+      "test_MaxDD_valacc": -0.3987309373963399
+    }
+  ],
+  "files": [
+    "experiments/e_models/run.py",
+    "experiments/e_models/RESULTS.md",
+    "experiments/e_models/results/val_grid_results.csv",
+    "experiments/e_models/results/val_best_by_model.csv",
+    "experiments/e_models/results/model_pool_summary.csv",
+    "experiments/e_models/results/wf_classifier_thresholds.csv",
+    "experiments/e_models/results/wf_predictions_selected.csv",
+    "experiments/e_models/results/robust_loss_results.csv",
+    "experiments/e_models/results/robust_wf_predictions.csv",
+    "experiments/e_models/results/winsor_fold_audit.csv",
+    "experiments/e_models/results/huber_alpha_val_curve.csv",
+    "experiments/e_models/results/calibration_results.csv",
+    "experiments/e_models/results/calibration_by_rule.csv",
+    "experiments/e_models/results/calibration_predictions.csv",
+    "experiments/e_models/results/calibration_diagnostics.csv",
+    "experiments/e_models/results/calibration_reliability.csv",
+    "experiments/e_models/results/dm_tests.csv",
+    "experiments/e_models/results/mcnemar_tests.csv",
+    "experiments/e_models/results/bootstrap_ci.csv",
+    "experiments/e_models/results/run_summary.json"
+  ]
+}

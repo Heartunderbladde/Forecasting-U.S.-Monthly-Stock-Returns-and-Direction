@@ -1,0 +1,107 @@
+=== 额外对比（相对 v1 full；事后探索，非预注册）===
+          task                                       comparison    metric   delta  ci_low  ci_high  p_boot  dm_stat   dm_p  mcnemar_b  mcnemar_c  mcnemar_p
+classification                      full_macro·RF vs v1 full·RF dAccuracy  0.0231 -0.0117   0.0584   0.224      NaN    NaN       13.0        7.0     0.2632
+classification                      full_macro·RF vs v1 full·RF     dBAcc  0.0309 -0.0061   0.0703   0.108      NaN    NaN       13.0        7.0     0.2632
+classification                      full_macro·RF vs v1 full·RF      dAUC -0.0037 -0.0262   0.0169   0.735      NaN    NaN       13.0        7.0     0.2632
+classification       full_macro·RF vs v1 full·Logistic(v1验证集最优) dAccuracy  0.0266 -0.0156   0.0700   0.258      NaN    NaN       18.0       11.0     0.2649
+classification       full_macro·RF vs v1 full·Logistic(v1验证集最优)     dBAcc  0.0304 -0.0142   0.0792   0.210      NaN    NaN       18.0       11.0     0.2649
+classification       full_macro·RF vs v1 full·Logistic(v1验证集最优)      dAUC -0.0032 -0.0576   0.0500   0.910      NaN    NaN       18.0       11.0     0.2649
+classification   full_macro·RF vs v1 price·Logistic(v1测试集较高Acc) dAccuracy  0.0105 -0.0350   0.0584   0.718      NaN    NaN       19.0       16.0     0.7359
+classification   full_macro·RF vs v1 price·Logistic(v1测试集较高Acc)     dBAcc  0.0128 -0.0340   0.0604   0.625      NaN    NaN       19.0       16.0     0.7359
+classification   full_macro·RF vs v1 price·Logistic(v1测试集较高Acc)      dAUC -0.0105 -0.0637   0.0411   0.673      NaN    NaN       19.0       16.0     0.7359
+classification         full_macro·Logistic vs v1 price·Logistic dAccuracy -0.0040 -0.0428   0.0351   0.940      NaN    NaN       14.0       15.0     1.0000
+classification         full_macro·Logistic vs v1 price·Logistic     dBAcc -0.0268 -0.0702   0.0148   0.208      NaN    NaN       14.0       15.0     1.0000
+classification         full_macro·Logistic vs v1 price·Logistic      dAUC -0.0532 -0.1144   0.0065   0.085      NaN    NaN       14.0       15.0     1.0000
+classification          full_macro·HistGBDT vs v1 full·HistGBDT dAccuracy -0.0146 -0.0545   0.0272   0.518      NaN    NaN       12.0       16.0     0.5716
+classification          full_macro·HistGBDT vs v1 full·HistGBDT     dBAcc -0.0135 -0.0534   0.0307   0.512      NaN    NaN       12.0       16.0     0.5716
+classification          full_macro·HistGBDT vs v1 full·HistGBDT      dAUC -0.0126 -0.0453   0.0191   0.414      NaN    NaN       12.0       16.0     0.5716
+classification         full_macro·HistGBDT vs v1 price·HistGBDT dAccuracy  0.0281 -0.0311   0.0856   0.387      NaN    NaN       32.0       25.0     0.4270
+classification         full_macro·HistGBDT vs v1 price·HistGBDT     dBAcc  0.0165 -0.0429   0.0759   0.593      NaN    NaN       32.0       25.0     0.4270
+classification         full_macro·HistGBDT vs v1 price·HistGBDT      dAUC  0.0072 -0.0422   0.0548   0.761      NaN    NaN       32.0       25.0     0.4270
+classification         price_macro·Logistic vs v1 full·Logistic dAccuracy  0.0046 -0.0273   0.0389   0.910      NaN    NaN       11.0       10.0     1.0000
+classification         price_macro·Logistic vs v1 full·Logistic     dBAcc -0.0123 -0.0513   0.0272   0.540      NaN    NaN       11.0       10.0     1.0000
+classification         price_macro·Logistic vs v1 full·Logistic      dAUC  0.0204 -0.0111   0.0512   0.212      NaN    NaN       11.0       10.0     1.0000
+classification        price_macro·Logistic vs v1 price·Logistic dAccuracy -0.0115 -0.0467   0.0233   0.599      NaN    NaN        9.0       12.0     0.6636
+classification        price_macro·Logistic vs v1 price·Logistic     dBAcc -0.0299 -0.0722   0.0093   0.156      NaN    NaN        9.0       12.0     0.6636
+classification        price_macro·Logistic vs v1 price·Logistic      dAUC  0.0130 -0.0183   0.0452   0.463      NaN    NaN        9.0       12.0     0.6636
+    regression               price_macro·Ridge vs v1 full·Ridge     dRMSE -0.0012 -0.0027  -0.0000   0.044  -1.8216 0.0697        NaN        NaN        NaN
+    regression               price_macro·Ridge vs v1 full·Ridge       dIC  0.0284 -0.0419   0.1003   0.427  -1.8216 0.0697        NaN        NaN        NaN
+    regression        price_macro·Ridge vs v1 full·RandomForest     dRMSE -0.0010 -0.0028   0.0004   0.212  -1.1792 0.2394        NaN        NaN        NaN
+    regression        price_macro·Ridge vs v1 full·RandomForest       dIC  0.0294 -0.0501   0.1133   0.517  -1.1792 0.2394        NaN        NaN        NaN
+    regression            price_macro·Ridge vs v1 full·HistGBDT     dRMSE -0.0005 -0.0021   0.0008   0.489  -0.7054 0.4812        NaN        NaN        NaN
+    regression            price_macro·Ridge vs v1 full·HistGBDT       dIC  0.0614 -0.0162   0.1420   0.135  -0.7054 0.4812        NaN        NaN        NaN
+    regression price_macro·RandomForest vs v1 full·RandomForest     dRMSE -0.0005 -0.0018   0.0007   0.424  -0.7923 0.4289        NaN        NaN        NaN
+    regression price_macro·RandomForest vs v1 full·RandomForest       dIC  0.0824  0.0133   0.1573   0.022  -0.7923 0.4289        NaN        NaN        NaN
+    regression         price_macro·HistGBDT vs v1 full·HistGBDT     dRMSE  0.0016 -0.0002   0.0036   0.089   1.4989 0.1351        NaN        NaN        NaN
+    regression         price_macro·HistGBDT vs v1 full·HistGBDT       dIC  0.0310 -0.0592   0.1220   0.488   1.4989 0.1351        NaN        NaN        NaN
+
+=== 子区间 long-cash 回测（阈值 0.5，10bp；事后探索）===
+                       role    period   CAGR    Vol  Sharpe   MaxDD  exposure  switches
+候选(full_macro)·RandomForest 2002-2012 0.0835 0.0925  0.9155 -0.1211    0.7099        31
+候选(full_macro)·RandomForest 2013-2023 0.1020 0.1008  1.0204 -0.1917    0.8651        21
+候选(full_macro)·RandomForest 2002-2023 0.0926 0.0965  0.9702 -0.1917    0.7860        51
+    候选(full_macro)·Logistic 2002-2012 0.0370 0.1184  0.3694 -0.4009    0.8321        25
+    候选(full_macro)·Logistic 2013-2023 0.1095 0.1080  1.0220 -0.1917    0.8810        23
+    候选(full_macro)·Logistic 2002-2023 0.0720 0.1136  0.6730 -0.4009    0.8560        47
+    候选(full_macro)·HistGBDT 2002-2012 0.0416 0.0961  0.4731 -0.2065    0.7023        43
+    候选(full_macro)·HistGBDT 2013-2023 0.0803 0.1103  0.7601 -0.1940    0.8810        23
+    候选(full_macro)·HistGBDT 2002-2023 0.0605 0.1033  0.6229 -0.2065    0.7899        65
+   候选(price_macro)·Logistic 2002-2012 0.0527 0.1063  0.5373 -0.2566    0.8321        33
+   候选(price_macro)·Logistic 2013-2023 0.1013 0.1073  0.9586 -0.1917    0.8492        29
+   候选(price_macro)·Logistic 2002-2023 0.0763 0.1068  0.7453 -0.2566    0.8405        61
+           v1验证集最优(全量·逻辑回归) 2002-2012 0.0545 0.0954  0.6049 -0.2008    0.7176        43
+           v1验证集最优(全量·逻辑回归) 2013-2023 0.0988 0.1066  0.9432 -0.1917    0.8651        29
+           v1验证集最优(全量·逻辑回归) 2002-2023 0.0760 0.1010  0.7794 -0.2008    0.7899        71
+                  v1全量·随机森林 2002-2012 0.0605 0.0854  0.7327 -0.1152    0.7176        27
+                  v1全量·随机森林 2013-2023 0.0990 0.1026  0.9770 -0.1917    0.8889        15
+                  v1全量·随机森林 2002-2023 0.0792 0.0942  0.8608 -0.1917    0.8016        41
+              v1全量·HistGBDT 2002-2012 0.0638 0.0903  0.7319 -0.1506    0.7099        35
+              v1全量·HistGBDT 2013-2023 0.0927 0.1096  0.8681 -0.1917    0.8889        19
+              v1全量·HistGBDT 2002-2023 0.0779 0.1001  0.8028 -0.1917    0.7977        53
+                 v1仅价格·逻辑回归 2002-2012 0.0662 0.0960  0.7170 -0.2008    0.7328        45
+                 v1仅价格·逻辑回归 2013-2023 0.0921 0.1048  0.8983 -0.1917    0.8492        31
+                 v1仅价格·逻辑回归 2002-2023 0.0788 0.1003  0.8105 -0.2008    0.7899        75
+               v1价格+估值·逻辑回归 2002-2012 0.0583 0.0919  0.6646 -0.2099    0.6565        51
+               v1价格+估值·逻辑回归 2013-2023 0.0854 0.1043  0.8426 -0.1917    0.8413        33
+               v1价格+估值·逻辑回归 2002-2023 0.0716 0.0980  0.7573 -0.2099    0.7471        83
+                   永远看涨(满仓) 2002-2012 0.0274 0.1410  0.2649 -0.5082    1.0000         1
+                   永远看涨(满仓) 2013-2023 0.1118 0.1145  0.9885 -0.2029    1.0000         1
+                   永远看涨(满仓) 2002-2023 0.0680 0.1289  0.5786 -0.5082    1.0000         1
+
+=== 事后测试集正则化敏感性（以测试集评估，存在过拟合风险，不可直接采纳）===
+full_macro Logistic C:
+ param  Accuracy  BalancedAccuracy    AUC  Brier  PredUpRate   CAGR  Sharpe   MaxDD
+  0.01    0.6381            0.5515 0.5801 0.2324      0.7977 0.0810  0.8340 -0.2008
+  0.03    0.6420            0.5571 0.5675 0.2343      0.7938 0.0807  0.8301 -0.2008
+  0.10    0.6381            0.5489 0.5573 0.2348      0.8054 0.0796  0.8118 -0.2008
+  0.30    0.6381            0.5462 0.5524 0.2341      0.8132 0.0814  0.8266 -0.2058
+  1.00    0.6459            0.5442 0.5455 0.2337      0.8444 0.0733  0.6851 -0.4009
+ 10.00    0.6420            0.5360 0.5413 0.2339      0.8560 0.0720  0.6730 -0.4009
+price_macro Logistic C (exploratory):
+ param  Accuracy  BalancedAccuracy    AUC  Brier  PredUpRate
+  0.01    0.6537            0.5423 0.6160 0.2227      0.8755
+  0.03    0.6342            0.5327 0.6073 0.2236      0.8405
+  0.10    0.6498            0.5578 0.5996 0.2248      0.8171
+  0.30    0.6498            0.5604 0.5976 0.2256      0.8093
+  1.00    0.6537            0.5660 0.5968 0.2259      0.8054
+price_macro Ridge alpha:
+ param   RMSE     R2  IC_Pearson  IC_Spearman     DA
+  10.0 0.0375 0.0404      0.2277       0.1780 0.6070
+ 100.0 0.0373 0.0485      0.2322       0.1856 0.6226
+1000.0 0.0372 0.0551      0.2385       0.2055 0.6381
+
+=== price_macro 训练集相关矩阵 ===
+              ret_1m  ret_3m  ret_6m  ret_12m  vol_6m  vol_12m  ma_gap_12m  drawdown_12m  long_rate_rz  cpi_rz  ret1_x_vol12
+ret_1m          1.00    0.63    0.44     0.34   -0.04    -0.03        0.52          0.40         -0.06   -0.06          0.82
+ret_3m          0.63    1.00    0.72     0.56   -0.10    -0.06        0.79          0.63         -0.07   -0.07          0.49
+ret_6m          0.44    0.72    1.00     0.77   -0.24    -0.16        0.93          0.79         -0.09   -0.08          0.28
+ret_12m         0.34    0.56    0.77     1.00   -0.35    -0.31        0.89          0.83         -0.08    0.03          0.22
+vol_6m         -0.04   -0.10   -0.24    -0.35    1.00     0.86       -0.31         -0.54         -0.16   -0.08          0.08
+vol_12m        -0.03   -0.06   -0.16    -0.31    0.86     1.00       -0.23         -0.51         -0.23   -0.10          0.08
+ma_gap_12m      0.52    0.79    0.93     0.89   -0.31    -0.23        1.00          0.88         -0.08   -0.05          0.35
+drawdown_12m    0.40    0.63    0.79     0.83   -0.54    -0.51        0.88          1.00          0.04    0.05          0.25
+long_rate_rz   -0.06   -0.07   -0.09    -0.08   -0.16    -0.23       -0.08          0.04          1.00    0.17         -0.02
+cpi_rz         -0.06   -0.07   -0.08     0.03   -0.08    -0.10       -0.05          0.05          0.17    1.00         -0.03
+ret1_x_vol12    0.82    0.49    0.28     0.22    0.08     0.08        0.35          0.25         -0.02   -0.03          1.00
+
+[done] extra_exploratory elapsed = 102.44 s

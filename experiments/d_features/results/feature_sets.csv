@@ -1,0 +1,11 @@
+﻿feature_set,label,source,n_features,is_candidate,columns
+v1_price,v1仅价格 (8),v1基线,8,False,ret_1m|ret_3m|ret_6m|ret_12m|vol_6m|vol_12m|ma_gap_12m|drawdown_12m
+v1_price_val,v1价格+估值 (12),v1基线,12,False,ret_1m|ret_3m|ret_6m|ret_12m|vol_6m|vol_12m|ma_gap_12m|drawdown_12m|pe10|pe10_z|earnings_yield|dividend_yield
+v1_full,v1全量 (18),v1基线,18,False,ret_1m|ret_3m|ret_6m|ret_12m|vol_6m|vol_12m|ma_gap_12m|drawdown_12m|pe10|pe10_z|earnings_yield|dividend_yield|long_rate|real_rate|cpi_yoy|earnings_yoy|real_earnings_yoy|real_dividend_yoy
+price_v2,价格v2 (16),预注册候选,16,True,ret_1m|ret_3m|ret_6m|ret_12m|vol_6m|vol_12m|ma_gap_12m|drawdown_12m|ret_2m|vol_ratio_6_12|down_vol_12m|skew_12m|range_pos_12m|drawdown_24m|ma_gap_3m|risk_adj_mom_12
+full_plus,全量+全扩展 (36),预注册候选,36,True,ret_1m|ret_3m|ret_6m|ret_12m|vol_6m|vol_12m|ma_gap_12m|drawdown_12m|pe10|pe10_z|earnings_yield|dividend_yield|long_rate|real_rate|cpi_yoy|earnings_yoy|real_earnings_yoy|real_dividend_yoy|ret_2m|vol_ratio_6_12|down_vol_12m|skew_12m|range_pos_12m|drawdown_24m|ma_gap_3m|risk_adj_mom_12|mom_12_1|erp|pe10_chg_12m|div_yield_z|cpi_chg_12m|long_rate_chg_12m|earnings_accel|ret1_x_vol12|mom_x_pe10rz|val_high
+curated_v1,精简v1 (11),预注册候选,11,True,ret_1m|ret_12m|vol_12m|ma_gap_12m|drawdown_12m|pe10_z|dividend_yield|long_rate|cpi_yoy|real_earnings_yoy|real_dividend_yoy
+curated_v2,精简v1+新 (14),预注册候选,14,True,ret_1m|ret_12m|vol_12m|ma_gap_12m|drawdown_12m|pe10_z|dividend_yield|long_rate|cpi_yoy|real_earnings_yoy|real_dividend_yoy|erp|range_pos_12m|ret1_x_vol12
+curated_v3,精简z化 (12),预注册候选,12,True,ret_1m|ret_12m|vol_12m|ma_gap_12m|drawdown_12m|pe10_z|div_yield_rz|erp_z|long_rate_rz|cpi_rz|real_earnings_yoy|ret1_x_vol12
+full_macro,全量+精选扩展 (28),验证集诊断后细化,28,True,ret_1m|ret_3m|ret_6m|ret_12m|vol_6m|vol_12m|ma_gap_12m|drawdown_12m|pe10|pe10_z|earnings_yield|dividend_yield|long_rate|real_rate|cpi_yoy|earnings_yoy|real_earnings_yoy|real_dividend_yoy|mom_12_1|erp|pe10_chg_12m|div_yield_z|cpi_chg_12m|long_rate_chg_12m|earnings_accel|ret1_x_vol12|mom_x_pe10rz|val_high
+price_macro,价格核心+精选3 (11),验证集诊断后细化,11,True,ret_1m|ret_3m|ret_6m|ret_12m|vol_6m|vol_12m|ma_gap_12m|drawdown_12m|long_rate_rz|cpi_rz|ret1_x_vol12

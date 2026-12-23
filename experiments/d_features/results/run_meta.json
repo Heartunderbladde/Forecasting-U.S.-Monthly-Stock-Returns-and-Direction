@@ -1,0 +1,106 @@
+{
+  "track": "d_features",
+  "seed": 42,
+  "python": "3.13.3",
+  "numpy": "2.5.0",
+  "pandas": "2.2.3",
+  "sample": {
+    "start": "1881-01-01",
+    "end": "2023-06-01",
+    "months": 1710
+  },
+  "splits": {
+    "train": [
+      "1881-01-01",
+      "1980-09-01",
+      1197
+    ],
+    "val": [
+      "1980-10-01",
+      "2002-01-01",
+      256
+    ],
+    "test": [
+      "2002-02-01",
+      "2023-06-01",
+      257
+    ]
+  },
+  "alpha_grid": [
+    0.01,
+    0.1,
+    1.0,
+    10.0,
+    100.0,
+    1000.0
+  ],
+  "C_grid": [
+    0.003,
+    0.01,
+    0.03,
+    0.1,
+    0.3,
+    1.0,
+    10.0
+  ],
+  "selected_candidates": [
+    "price_macro",
+    "full_macro"
+  ],
+  "regression_selected": {
+    "feature_set": "price_macro",
+    "label": "价格核心+精选3 (11)",
+    "source": "验证集诊断后细化",
+    "n_features": 11,
+    "model": "Ridge",
+    "params": {
+      "alpha": 100.0
+    },
+    "val_RMSE": 0.033118933868255665,
+    "val_R2": 0.0835421155801479,
+    "val_IC_Spearman": 0.2633103971160448,
+    "val_DA": 0.6328125
+  },
+  "classification_selected": {
+    "feature_set": "full_macro",
+    "label": "全量+精选扩展 (28)",
+    "source": "验证集诊断后细化",
+    "n_features": 28,
+    "model": "Logistic",
+    "params": {
+      "C": 10.0
+    },
+    "val_Accuracy": 0.65625,
+    "val_BalancedAccuracy": 0.6227711858912015,
+    "val_AUC": 0.6432600661349931,
+    "val_Brier": 0.2301421627261404
+  },
+  "final_test_configs_by_val": {
+    "regression": {
+      "model": "HistGBDT",
+      "param": "{'learning_rate': 0.1, 'max_depth': 2, 'max_iter': 200}",
+      "val": 0.03242590190627266
+    },
+    "classification": {
+      "model": "Logistic",
+      "param": "C=10.0",
+      "val": 0.6432600661349931
+    }
+  },
+  "timings_sec": {
+    "stage0_diagnostics": 1.63,
+    "stage1_val_scan_and_diag": 13.41,
+    "stage2_select": 0.01,
+    "stage3_test_linear": 2.63,
+    "stage4_tree_tuning_and_test": 84.94,
+    "stage5_compare": 105.51,
+    "total": 208.34
+  },
+  "notes": [
+    "新特征全部因果；差分/滚动 z 的样本前端预热缺失填 0（仅训练集最前端）。",
+    "全部特征集/超参/规则仅用训练集与验证集选择；测试集只用于最终报告。",
+    "full_macro 与 price_macro 为验证集诊断后细化的候选，存在二次利用验证集的选择偏差风险。",
+    "RF/HistGBDT 使用与 v1 相同的小网格在验证集调参（未碰测试集）。",
+    "分类阈值固定 0.5（阈值迁移由 core track 负责，此处不重复）。"
+  ]
+}

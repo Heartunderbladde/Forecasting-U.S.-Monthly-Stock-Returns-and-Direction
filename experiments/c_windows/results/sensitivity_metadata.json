@@ -1,0 +1,18 @@
+{
+  "script": "sensitivity.py",
+  "track": "c_windows",
+  "timestamp": "2026-12-22T11:46:13",
+  "seed": 42,
+  "val_period": [
+    "1980-10",
+    "2002-01"
+  ],
+  "n0": 1197.0,
+  "rules": {
+    "Ridge": "alpha_eff = alpha_v1 * n / 1197",
+    "Logistic": "C_eff = C_v1 * 1197 / n",
+    "HistGBDT": "max_iter_eff = max(20, round(max_iter_v1 * n / 1197)); 其余固定"
+  },
+  "note": "仅验证期；测试集未使用。fixed_v1 行复制自主实验 comparison_val_test.csv。",
+  "elapsed_seconds": 65.81958110000005
+}

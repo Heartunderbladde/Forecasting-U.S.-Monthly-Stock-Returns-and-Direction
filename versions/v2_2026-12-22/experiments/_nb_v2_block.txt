@@ -1,0 +1,128 @@
+    # ==================== 10. v2 改进 ====================
+    v2bt = pd.read_csv(RES_DIR / "v2_backtest_summary.csv")
+    v2reg = pd.read_csv(RES_DIR / "v2_regression_metrics.csv")
+    v2conv = pd.read_csv(RES_DIR / "v2_backtest_conventions.csv")
+    v2boot = pd.read_csv(RES_DIR / "v2_bootstrap.csv")
+    v2sub = pd.read_csv(RES_DIR / "v2_subperiods.csv")
+    v2cost = pd.read_csv(RES_DIR / "v2_cost_sensitivity.csv")
+    v2thr = pd.read_csv(RES_DIR / "v2_ensemble_threshold_test.csv")
+    v2tier = pd.read_csv(RES_DIR / "v2_tier_check.csv")
+    def _v2row(name_start):
+        return v2bt[v2bt["策略"].str.startswith(name_start)].iloc[0]
+    r_v1 = _v2row("v1 基线"); r_v2 = _v2row("v2 主策略"); r_f05 = _v2row("v2 稳健下限")
+    r_v1t = _v2row("v1 仅改阈值"); r_v2sens = _v2row("v2 阈值敏感性"); r_bh = v2bt[v2bt["策略"] == "买入持有"].iloc[0]
+
+    cells.append(md("""## 10. v2 改进：full3 集成与阈值、price_macro/Huber、双口径回测
+
+§1–§9 完整复现 v1 基线（未改动）。本节在 v1 结果之上实现“最小可信改动包”：
+
+1. **分类**：全量 18 特征 × Logistic/RandomForest/HistGBDT 的概率等权平均（full3 集成）+ 验证集阈值；阈值按 v1 既有协议（静态验证 train→val）的 Balanced Accuracy 选择；并给出验证期 walk-forward 阈值与固定 0.5 的稳健性对照。
+2. **回归**：预注册候选 `price_macro`（8 价格 + `cpi_rz` + `long_rate_rz` + `ret1_x_vol12`，11 特征）·Ridge 与 `price / full / price_macro`·Huber；v2 候选池内按验证 RMSE 选主候选；MA(1) 作无拟合理论基准。
+3. **回测**：价格/总收益 × 现金 0/长利率代理（标注）；子区间 2002–2012 / 2013–2023；0–50bp 成本敏感性；12 月块 bootstrap。
+4. **不采纳**：概率分档在 full3 概率上重选后验证不稳定（见 10.3），记录为拒绝项；阈值选择对验证协议的敏感性如实披露。"""))
+    cells.append(md("""### 10.1 回归候选：price_macro 与 Huber
+
+新特征定义（全部严格因果，仅用截至 t 的信息）：
+- `cpi_rz`：CPI 同比的 10 年（120 月）滚动 z 分数（预热期填 0）；
+- `long_rate_rz`：10 年期长利率的 10 年（120 月）滚动 z 分数（预热期填 0）；
+- `ret1_x_vol12`：ret_1m × vol_12m（收益与波动交互）。
+
+下面内嵌 `v2_features.py` / `v2_modeling.py` / `plotting_v2.py` 源码（去掉 `from src...` 导入，由前面单元提供全局名）。"""))
+    cells.append(code(module_source("v2_features.py")))
+    cells.append(code(module_source("v2_modeling.py")))
+    cells.append(code(module_source("plotting_v2.py")))
+    cells.append(code('''# 构建 v2 特征与样本；调参与评估回归候选
+v2_feat = build_v2_features(feat)
+sample_v2 = get_price_macro_sample(sample, v2_feat)
+print("price_macro 特征数:", len(V2_FEATURE_SETS["price_macro"]), "| 主样本:", len(sample_v2), "| 缺失:", int(sample_v2.isna().sum().sum()))
+
+t0 = time.time()
+v2_tune, v2_best = tune_v2_regression(sample_v2, train, val)
+print(f"v2 回归调参完成（{time.time() - t0:.1f}s）；候选数 {len(v2_best)}")
+display(pd.DataFrame([{"候选": k, "名称": v["spec"]["name"], "最优参数": str(v["params"]), **{f"val_{m}": v["val"][m] for m in ["RMSE", "R2", "IC_Pearson", "IC_Spearman", "DA"]}} for k, v in v2_best.items()]).round(4))
+
+v1_out = load_v1_outputs()
+t0 = time.time()
+v2_reg = run_v2_regression(sample, sample_v2, v2_feat, train, val, test, v2_best, v1_out)
+print(f"v2 回归静态/WF 完成（{time.time() - t0:.1f}s）；v2 推荐候选: {v2_reg['primary']['名称']}（val RMSE 最小）")
+display(v2_reg["metrics"][["候选", "名称", "val_RMSE", "val_R2", "val_IC_Spearman", "valWF_R2", "wf_test_RMSE", "wf_test_R2", "wf_test_IC_Pearson", "wf_test_IC_Spearman", "wf_test_DA"]].round(4))
+show(plot_v2_regression(v2_reg["metrics"]), width=1000)
+'''))
+    cells.append(md(f"""**10.1 解读**
+
+- v2 候选池内按验证 RMSE 选出 **price_macro·Ridge（α=100）**：验证 R² {f_f(v2reg[v2reg['候选']=='price_macro_Ridge']['val_R2'].iloc[0])}、验证期 WF R² {f_f(v2reg[v2reg['候选']=='price_macro_Ridge']['valWF_R2'].iloc[0])}；测试 WF **R² {f_f(v2reg[v2reg['候选']=='price_macro_Ridge']['wf_test_R2'].iloc[0])}、IC_P {f_f(v2reg[v2reg['候选']=='price_macro_Ridge']['wf_test_IC_Pearson'].iloc[0])}、IC_S {f_f(v2reg[v2reg['候选']=='price_macro_Ridge']['wf_test_IC_Spearman'].iloc[0])}、RMSE {f_f(v2reg[v2reg['候选']=='price_macro_Ridge']['wf_test_RMSE'].iloc[0], 4)}**；对比 v1 仅价格·Ridge：R² {f_f(v2reg[v2reg['候选']=='v1_price_Ridge']['wf_test_R2'].iloc[0])}、IC_S {f_f(v2reg[v2reg['候选']=='v1_price_Ridge']['wf_test_IC_Spearman'].iloc[0])}、RMSE {f_f(v2reg[v2reg['候选']=='v1_price_Ridge']['wf_test_RMSE'].iloc[0], 4)}。
+- Huber 稳健回归：full·Huber 测试 R² {f_f(v2reg[v2reg['候选']=='full_Huber']['wf_test_R2'].iloc[0])}、IC_S {f_f(v2reg[v2reg['候选']=='full_Huber']['wf_test_IC_Spearman'].iloc[0])}、DA {pct(v2reg[v2reg['候选']=='full_Huber']['wf_test_DA'].iloc[0])}；price_macro·Huber R² {f_f(v2reg[v2reg['候选']=='price_macro_Huber']['wf_test_R2'].iloc[0])}、IC_P {f_f(v2reg[v2reg['候选']=='price_macro_Huber']['wf_test_IC_Pearson'].iloc[0])}、IC_S {f_f(v2reg[v2reg['候选']=='price_macro_Huber']['wf_test_IC_Spearman'].iloc[0])}。两者验证集与测试集方向一致，但相对最强 v1 线性基线的 RMSE 差异仍属小幅（DM 不显著；见实验报告）。
+- v1 val 最优的 HistGBDT 测试 R² {f_f(v2reg[v2reg['候选']=='v1_price_HistGBDT']['wf_test_R2'].iloc[0])}，再次说明“验证最优 ≠ 测试最优”；因此 v2 回归不沿用 val-top 树模型，而是并列预注册的线性/稳健候选。
+- MA(1) 基准（无拟合）：验证 R² {f_f(v2reg[v2reg['候选']=='MA1_benchmark']['val_R2'].iloc[0])} / IC_S {f_f(v2reg[v2reg['候选']=='MA1_benchmark']['val_IC_Spearman'].iloc[0])}；测试 R² {f_f(v2reg[v2reg['候选']=='MA1_benchmark']['wf_test_R2'].iloc[0])} / IC_S {f_f(v2reg[v2reg['候选']=='MA1_benchmark']['wf_test_IC_Spearman'].iloc[0])}。它说明 1 月动量的主体是月均价时间聚合的机械结构，是解释而非“新 alpha”。"""))
+
+    cells.append(md("""### 10.2 分类：full3 集成 + 验证集阈值；回测对比
+
+- **full3 集成**：全量特征 Logistic、RandomForest、HistGBDT 三个模型预测概率等权平均；每个模型沿用 v1 验证集最优参数与年度 walk-forward 重训。
+- **阈值选择**：静态验证（train→val）上 Balanced Accuracy 最大 → 0.450（Accuracy 也选 0.450）；验证期 walk-forward 上 Balanced Accuracy 会选 0.525（Accuracy 选 0.475）。两者不一致本身就是重要稳健性结论：**集成是稳健改进，阈值绝对水平不是**。
+- 下面同时展示 v1 基线、v1 仅改阈值 0.475、v2 主策略（full3@0.45）、v2 稳健下限（full3@0.5）与 v2 阈值敏感性（full3@0.525）。"""))
+    cells.append(code('''t0 = time.time()
+v2_ens = build_full3_ensemble(sample, train, val, test, v1_out)
+v2_bt = run_v2_backtest(sample, v2_feat, v2_ens, None, v1_out, train, val, test)
+print(f"full3 集成 / 阈值 / 回测完成（{time.time() - t0:.1f}s）")
+print("阈值选择:", v2_bt["thresholds"])
+print("\\n== 阈值验证曲线（采样）==")
+vt = v2_bt["threshold_val"]
+display(vt[vt["threshold"].isin([0.40, 0.425, 0.45, 0.475, 0.5, 0.525, 0.55])].round(3))
+print("== 回测汇总（price / cash0 / 10bp）==")
+display(v2_bt["summary"][["策略", "Accuracy", "BalancedAccuracy", "AUC", "年化收益(CAGR)", "年化波动", "Sharpe", "最大回撤", "Calmar", "持仓比例", "换仓次数"]].round(3))
+show(plot_v2_threshold(v2_bt["threshold_val"], v2_bt["thresholds"]), width=1000)
+show(plot_v2_backtest(v2_bt["dates"], v2_bt["r_price"], v2_bt["strategies"], f"v2 主策略：full3@{v2_bt['primary_threshold']:.3f}"), width=1000)
+'''))
+    cells.append(md(f"""**10.2 解读**
+
+- **v2 主策略（full3@0.450，静态验证 BalancedAcc 选阈）**：Accuracy **{pct(r_v2['Accuracy'])}**（v1 {pct(r_v1['Accuracy'])}；“永远看涨”基线 65.4%）、BalancedAcc {pct(r_v2['BalancedAccuracy'])}（v1 {pct(r_v1['BalancedAccuracy'])}）、AUC {f_f(r_v2['AUC'])}（v1 {f_f(r_v1['AUC'])}）、CAGR **{pct(r_v2['年化收益(CAGR)'])}**（{pct(r_v1['年化收益(CAGR)'])}）、Sharpe **{f_f(r_v2['Sharpe'])}**（{f_f(r_v1['Sharpe'])}）、最大回撤 **{pct(r_v2['最大回撤'])}**（{pct(r_v1['最大回撤'])}）、Calmar {f_f(r_v2['Calmar'])}（{f_f(r_v1['Calmar'])}）、持仓 {pct(r_v2['持仓比例'])}、换仓 **{int(r_v2['换仓次数'])}**（v1 {int(r_v1['换仓次数'])}）。
+- **稳健下限（full3@0.5，不调阈值）**：Accuracy {pct(r_f05['Accuracy'])}、AUC {f_f(r_f05['AUC'])}、CAGR {pct(r_f05['年化收益(CAGR)'])}、Sharpe **{f_f(r_f05['Sharpe'])}**、最大回撤 **{pct(r_f05['最大回撤'])}**、换仓 {int(r_f05['换仓次数'])} —— 即使不调阈值，集成也把 Sharpe 从 0.779 提到 {f_f(r_f05['Sharpe'])}、回撤从 −20.1% 收窄到 {pct(r_f05['最大回撤'])}。
+- **阈值敏感性**：验证期 WF BalancedAcc 选的 0.525：Accuracy {pct(r_v2sens['Accuracy'])}、Sharpe {f_f(r_v2sens['Sharpe'])}、CAGR {pct(r_v2sens['年化收益(CAGR)'])} —— 明显弱于 0.45。**阈值带来的增益依赖验证协议/校准，不能当作稳健改进**；v2 主策略的可靠性主要来自集成与风险控制，而非阈值本身。
+- v1 仅改阈值 0.475：Accuracy {pct(r_v1t['Accuracy'])}、BAcc {pct(r_v1t['BalancedAccuracy'])}、Sharpe {f_f(r_v1t['Sharpe'])}、MDD {pct(r_v1t['最大回撤'])}，可作为不加集成的极简对照。
+- 统计上：v2 主策略 − v1 基线的 Sharpe 差 {f_f(v2boot.iloc[0]['dSharpe'])}，95% CI [{f_f(v2boot.iloc[0]['CI_S_low'])}, {f_f(v2boot.iloc[0]['CI_S_high'])}]（p={f_f(v2boot.iloc[0]['p_S'])}）；CAGR 差 {pct(v2boot.iloc[0]['dCAGR'])}，CI 含 0。结论应表述为“方向一致、成本稳健、幅度有限”，而非显著跑赢。"""))
+
+    cells.append(md("""### 10.3 双口径、成本、子区间、bootstrap 与拒绝项检查
+
+- **双口径**：价格/总收益 × 现金 0/长利率代理（`LongRate/1200`，仅作代理，非 3 个月 T-bill；含息 Sharpe 不可用于选参）。
+- **成本敏感性**：0/5/10/20/50bp。
+- **子区间**：2002–2012（含 2008 危机）与 2013–2023（长牛）；用于检验提升是否只来自单一段。
+- **拒绝项**：概率分档在 full3 验证概率上重选（36 条单调档位）；记录 valS/valW 选出的规则与测试结果，证明其不稳定，不进入 v2 主方案。"""))
+    cells.append(code('''print("== 双口径（10bp）==")
+display(v2_bt["conventions"].round(3))
+print("== 成本敏感性（Sharpe / CAGR）==")
+display(v2_bt["cost"].round(3))
+print("== 子区间 ==")
+display(v2_bt["subperiods"].round(3))
+print("== 12 月块 bootstrap（2000 次）==")
+display(v2_bt["bootstrap"].round(3))
+print("== tier 拒绝项检查 ==")
+tier_sel = v2_bt["tier"][(v2_bt["tier"].get("valS_selected", False) == True) | (v2_bt["tier"].get("valW_selected", False) == True)]
+display(tier_sel[["a", "b", "mid", "valS_Sharpe", "valW_Sharpe", "test_Sharpe", "test_CAGR", "test_MaxDD", "test_exposure", "test_turnover"]].round(3))
+print(f"tier 36 条规则族均值 test Sharpe = {v2_bt['tier']['test_Sharpe'].mean():.3f}")
+'''))
+    cells.append(md(f"""**10.3 解读**
+
+- **双口径（10bp）**：v2 主策略在价格/现金0 为 Sharpe {f_f(v2conv[(v2conv['策略'].str.startswith('v2 主策略')) & (v2conv['收益口径']=='price') & (v2conv['现金口径']=='0')]['Sharpe'].iloc[0])}、CAGR {pct(v2conv[(v2conv['策略'].str.startswith('v2 主策略')) & (v2conv['收益口径']=='price') & (v2conv['现金口径']=='0')]['年化收益(CAGR)'].iloc[0])}；总收益+现金计息代理下 Sharpe {f_f(v2conv[(v2conv['策略'].str.startswith('v2 主策略')) & (v2conv['收益口径']=='total') & (v2conv['现金口径']=='rf')]['Sharpe'].iloc[0])}、CAGR {pct(v2conv[(v2conv['策略'].str.startswith('v2 主策略')) & (v2conv['收益口径']=='total') & (v2conv['现金口径']=='rf')]['年化收益(CAGR)'].iloc[0])}。这是会计口径修正，不是新 alpha；v1 在总收益+计息下也达 Sharpe 1.002，相对 B&H 的 CAGR 优势收窄。
+- **成本**：v2 主策略 0/10/50bp Sharpe 约 {f_f(v2cost[(v2cost['策略'].str.startswith('v2 主策略')) & (v2cost['成本(bp)']==0)]['Sharpe'].iloc[0])}/{f_f(v2cost[(v2cost['策略'].str.startswith('v2 主策略')) & (v2cost['成本(bp)']==10)]['Sharpe'].iloc[0])}/{f_f(v2cost[(v2cost['策略'].str.startswith('v2 主策略')) & (v2cost['成本(bp)']==50)]['Sharpe'].iloc[0])}，50bp 下仍高于 v1 的 0.644；换仓仅 33 次使成本影响有限。
+- **子区间**：v2 主策略在 2002–2012 Sharpe {f_f(v2sub[(v2sub['区间']=='2002–2012') & (v2sub['策略'].str.startswith('v2 主策略'))]['Sharpe'].iloc[0])}（v1 {f_f(v2sub[(v2sub['区间']=='2002–2012') & (v2sub['策略'].str.startswith('v1 基线'))]['Sharpe'].iloc[0])}、B&H 0.265）；2013–2023 Sharpe {f_f(v2sub[(v2sub['区间']=='2013–2023') & (v2sub['策略'].str.startswith('v2 主策略'))]['Sharpe'].iloc[0])}（v1 0.944、B&H 0.989）。两段均不差于 v1，但 2013–2023 相对 B&H 仍只是持平，不能宣称长期稳定跑赢。
+- **tier 拒绝**：full3 上 36 条分档规则族均值 test Sharpe {f_f(v2tier['test_Sharpe'].mean())}，并不优于二元集成；valS/valW 选出的最优档位测试 Sharpe {f_f(v2tier[v2tier.get('valS_selected', False)==True]['test_Sharpe'].iloc[0] if (v2tier.get('valS_selected', False)==True).any() else float('nan'))} / {f_f(v2tier[v2tier.get('valW_selected', False)==True]['test_Sharpe'].iloc[0] if (v2tier.get('valW_selected', False)==True).any() else float('nan'))}，验证协议之间不稳定。**不采纳分档，保留 v1 二元 long-cash 作为策略形式**。”"""))
+
+    cells.append(code('''# 写出 v2 运行元数据（与 report/PPT 核对；完整版由 src.v2_pipeline 生成）
+v2_meta = {
+    "version": "v2.0", "python": platform.python_version(), "seed": SEED,
+    "sample_months": int(len(sample)), "price_macro_features": int(len(V2_FEATURE_SETS["price_macro"])),
+    "primary_threshold_static_val_bacc": float(v2_bt["primary_threshold"]),
+    "threshold_choices": v2_bt["thresholds"],
+    "v2_primary_strategy": r_v2.to_dict(),
+    "v2_robust_floor_full3_0.5": r_f05.to_dict(),
+    "v1_baseline_strategy": r_v1.to_dict(),
+    "buy_hold": r_bh.to_dict(),
+    "regression_primary_candidate": v2_reg["primary"],
+    "bootstrap": v2_bt["bootstrap"].to_dict(orient="records"),
+    "figures": ["outputs/figures/fig13_v2_threshold_selection.png", "outputs/figures/fig14_v2_backtest.png", "outputs/figures/fig15_v2_regression_candidates.png"],
+}
+(RES_DIR / "run_metadata_v2.json").write_text(json.dumps(to_native(v2_meta), ensure_ascii=False, indent=2), encoding="utf-8")
+print("v2 结果已写出：v2_*.csv + run_metadata_v2.json；共", len(list(FIG_DIR.glob("*.png"))), "张图")
+print(f"v2 主策略: Acc={r_v2['Accuracy']*100:.1f}% | Sharpe={r_v2['Sharpe']:.3f} | MDD={r_v2['最大回撤']*100:.1f}% | 换仓={int(r_v2['换仓次数'])}")
+print(f"v2 回归主候选: {v2_reg['primary']['名称']} | WF R²={v2_reg['primary']['wf_test_R2']:.3f} | IC_S={v2_reg['primary']['wf_test_IC_Spearman']:.3f}")
+'''))

@@ -1,0 +1,226 @@
+[c_windows] sample=(1710, 21) train=1197 val=256 test=257
+[c_windows] dry_run=False end_year=2023
+[c_windows] warmup 12.42s
+[c_windows] unique schemes: 68
+  clf_full_Logistic__base              fits= 44 time=  1.0s n_val=256 n_test=257
+  clf_full_Logistic__roll24            fits= 44 time=  0.7s n_val=256 n_test=257
+  clf_full_Logistic__roll36            fits= 44 time=  0.8s n_val=256 n_test=257
+  clf_full_Logistic__roll48            fits= 44 time=  0.8s n_val=256 n_test=257
+  clf_full_Logistic__roll60            fits= 44 time=  0.8s n_val=256 n_test=257
+  clf_price_Logistic__base             fits= 44 time=  0.7s n_val=256 n_test=257
+  clf_price_Logistic__roll24           fits= 44 time=  0.6s n_val=256 n_test=257
+  clf_price_Logistic__roll36           fits= 44 time=  0.6s n_val=256 n_test=257
+  clf_price_Logistic__roll48           fits= 44 time=  0.7s n_val=256 n_test=257
+  clf_price_Logistic__roll60           fits= 44 time=  0.7s n_val=256 n_test=257
+  clf_full_HistGBDT__base              fits= 44 time=  9.0s n_val=256 n_test=257
+  clf_full_HistGBDT__roll24            fits= 44 time=  5.8s n_val=256 n_test=257
+  clf_full_HistGBDT__roll36            fits= 44 time=  5.1s n_val=256 n_test=257
+  clf_full_HistGBDT__roll48            fits= 44 time=  5.2s n_val=256 n_test=257
+  clf_full_HistGBDT__roll60            fits= 44 time=  5.5s n_val=256 n_test=257
+  clf_price_HistGBDT__base             fits= 44 time= 10.2s n_val=256 n_test=257
+  clf_price_HistGBDT__roll24           fits= 44 time=  9.2s n_val=256 n_test=257
+  clf_price_HistGBDT__roll36           fits= 44 time= 11.6s n_val=256 n_test=257
+  clf_price_HistGBDT__roll48           fits= 44 time=  8.0s n_val=256 n_test=257
+  clf_price_HistGBDT__roll60           fits= 44 time=  8.5s n_val=256 n_test=257
+  reg_full_Ridge__base                 fits= 44 time=  0.5s n_val=256 n_test=257
+  reg_full_Ridge__roll24               fits= 44 time=  0.5s n_val=256 n_test=257
+  reg_full_Ridge__roll36               fits= 44 time=  0.5s n_val=256 n_test=257
+  reg_full_Ridge__roll48               fits= 44 time=  0.5s n_val=256 n_test=257
+  reg_full_Ridge__roll60               fits= 44 time=  0.5s n_val=256 n_test=257
+  reg_price_Ridge__base                fits= 44 time=  0.5s n_val=256 n_test=257
+  reg_price_Ridge__roll24              fits= 44 time=  0.5s n_val=256 n_test=257
+  reg_price_Ridge__roll36              fits= 44 time=  0.4s n_val=256 n_test=257
+  reg_price_Ridge__roll48              fits= 44 time=  0.5s n_val=256 n_test=257
+  reg_price_Ridge__roll60              fits= 44 time=  0.5s n_val=256 n_test=257
+  reg_price_HistGBDT__base             fits= 44 time=  5.5s n_val=256 n_test=257
+  reg_price_HistGBDT__roll24           fits= 44 time=  6.2s n_val=256 n_test=257
+  reg_price_HistGBDT__roll36           fits= 44 time=  6.8s n_val=256 n_test=257
+  reg_price_HistGBDT__roll48           fits= 44 time= 12.9s n_val=256 n_test=257
+  reg_price_HistGBDT__roll60           fits= 44 time= 18.6s n_val=256 n_test=257
+  reg_full_HistGBDT__base              fits= 44 time= 10.1s n_val=256 n_test=257
+  reg_full_HistGBDT__roll24            fits= 44 time=  7.4s n_val=256 n_test=257
+  reg_full_HistGBDT__roll36            fits= 44 time=  4.3s n_val=256 n_test=257
+  reg_full_HistGBDT__roll48            fits= 44 time=  4.9s n_val=256 n_test=257
+  reg_full_HistGBDT__roll60            fits= 44 time=  5.0s n_val=256 n_test=257
+  clf_full_Logistic__semi              fits= 87 time=  1.7s n_val=256 n_test=257
+  clf_full_Logistic__quarter           fits=174 time=  3.8s n_val=256 n_test=257
+  reg_full_Ridge__semi                 fits= 87 time=  1.1s n_val=256 n_test=257
+  reg_full_Ridge__quarter              fits=174 time=  2.1s n_val=256 n_test=257
+  clf_full_Logistic__start1946         fits= 44 time=  0.8s n_val=256 n_test=257
+  clf_full_Logistic__start1970         fits= 44 time=  0.8s n_val=256 n_test=257
+  reg_price_Ridge__start1946           fits= 44 time=  0.5s n_val=256 n_test=257
+  reg_price_Ridge__start1970           fits= 44 time=  0.5s n_val=256 n_test=257
+  clf_full_HistGBDT__start1946         fits= 44 time=  5.2s n_val=256 n_test=257
+  clf_full_HistGBDT__start1970         fits= 44 time=  5.6s n_val=256 n_test=257
+  reg_full_HistGBDT__start1946         fits= 44 time=  4.2s n_val=256 n_test=257
+  reg_full_HistGBDT__start1970         fits= 44 time=  3.8s n_val=256 n_test=257
+  clf_full_Logistic__hl10              fits= 44 time=  1.0s n_val=256 n_test=257
+  clf_full_Logistic__hl20              fits= 44 time=  1.0s n_val=256 n_test=257
+  clf_full_Logistic__hl30              fits= 44 time=  0.9s n_val=256 n_test=257
+  clf_full_Logistic__hl40              fits= 44 time=  0.9s n_val=256 n_test=257
+  clf_price_Logistic__hl10             fits= 44 time=  1.0s n_val=256 n_test=257
+  clf_price_Logistic__hl20             fits= 44 time=  0.8s n_val=256 n_test=257
+  clf_price_Logistic__hl30             fits= 44 time=  0.8s n_val=256 n_test=257
+  clf_price_Logistic__hl40             fits= 44 time=  0.8s n_val=256 n_test=257
+  reg_full_Ridge__hl10                 fits= 44 time=  0.6s n_val=256 n_test=257
+  reg_full_Ridge__hl20                 fits= 44 time=  0.6s n_val=256 n_test=257
+  reg_full_Ridge__hl30                 fits= 44 time=  0.6s n_val=256 n_test=257
+  reg_full_Ridge__hl40                 fits= 44 time=  0.6s n_val=256 n_test=257
+  reg_price_Ridge__hl10                fits= 44 time=  0.6s n_val=256 n_test=257
+  reg_price_Ridge__hl20                fits= 44 time=  0.6s n_val=256 n_test=257
+  reg_price_Ridge__hl30                fits= 44 time=  0.6s n_val=256 n_test=257
+  reg_price_Ridge__hl40                fits= 44 time=  0.5s n_val=256 n_test=257
+  evaluated 10/68
+  evaluated 20/68
+  evaluated 30/68
+  evaluated 40/68
+  evaluated 50/68
+  evaluated 60/68
+  evaluated 68/68
+[c_windows] saving results ...
+
+================ VALIDATION (1980-10..2002-01, 256m) ================
+
+================ TEST (2002-02..2023-06, 257m) ================
+
+--- family: window (滚动窗口 vs 扩展窗口) ---
+  [clf_full_Logistic] 全量·Logistic (主要)
+    base      val Acc=0.633 BAcc=0.586 AUC=0.604 dAUC=0.0000 Sharpe=1.357 MDD=-0.171 CI=[0.0000,0.0000] | test Acc=0.630 AUC=0.587 dAUC=0.0000 Sharpe=0.779 MDD=-0.201  class=baseline
+    roll24    val Acc=0.559 BAcc=0.524 AUC=0.563 dAUC=-0.0405 Sharpe=1.083 MDD=-0.200 CI=[-0.0893,0.0139] | test Acc=0.626 AUC=0.514 dAUC=-0.0731 Sharpe=0.713 MDD=-0.212  class=val_worse
+    roll36    val Acc=0.555 BAcc=0.503 AUC=0.550 dAUC=-0.0534 Sharpe=0.946 MDD=-0.244 CI=[-0.1036,-0.0016] | test Acc=0.642 AUC=0.554 dAUC=-0.0326 Sharpe=0.875 MDD=-0.214  class=val_worse
+    roll48    val Acc=0.551 BAcc=0.488 AUC=0.532 dAUC=-0.0721 Sharpe=0.876 MDD=-0.234 CI=[-0.1243,-0.0207] | test Acc=0.646 AUC=0.573 dAUC=-0.0136 Sharpe=0.847 MDD=-0.201  class=val_worse
+    roll60    val Acc=0.586 BAcc=0.520 AUC=0.556 dAUC=-0.0478 Sharpe=1.058 MDD=-0.208 CI=[-0.0827,-0.0103] | test Acc=0.654 AUC=0.570 dAUC=-0.0163 Sharpe=0.833 MDD=-0.206  class=val_worse
+  [clf_price_Logistic] 仅价格·Logistic (主要)
+    base      val Acc=0.617 BAcc=0.555 AUC=0.593 dAUC=0.0000 Sharpe=1.302 MDD=-0.173 CI=[0.0000,0.0000] | test Acc=0.646 AUC=0.594 dAUC=0.0000 Sharpe=0.811 MDD=-0.201  class=baseline
+    roll24    val Acc=0.598 BAcc=0.531 AUC=0.570 dAUC=-0.0228 Sharpe=1.104 MDD=-0.227 CI=[-0.0563,0.0149] | test Acc=0.658 AUC=0.541 dAUC=-0.0532 Sharpe=0.620 MDD=-0.354  class=val_worse
+    roll36    val Acc=0.609 BAcc=0.527 AUC=0.569 dAUC=-0.0241 Sharpe=1.099 MDD=-0.227 CI=[-0.0539,0.0081] | test Acc=0.665 AUC=0.580 dAUC=-0.0142 Sharpe=0.834 MDD=-0.235  class=val_worse
+    roll48    val Acc=0.605 BAcc=0.510 AUC=0.570 dAUC=-0.0231 Sharpe=0.959 MDD=-0.311 CI=[-0.0451,-0.0013] | test Acc=0.650 AUC=0.587 dAUC=-0.0077 Sharpe=0.791 MDD=-0.201  class=val_worse
+    roll60    val Acc=0.609 BAcc=0.511 AUC=0.575 dAUC=-0.0176 Sharpe=0.946 MDD=-0.311 CI=[-0.0305,-0.0040] | test Acc=0.661 AUC=0.591 dAUC=-0.0034 Sharpe=0.681 MDD=-0.364  class=val_worse
+  [clf_full_HistGBDT] 全量·HistGBDT (主要)
+    base      val Acc=0.582 BAcc=0.527 AUC=0.567 dAUC=0.0000 Sharpe=1.076 MDD=-0.166 CI=[0.0000,0.0000] | test Acc=0.611 AUC=0.550 dAUC=0.0000 Sharpe=0.681 MDD=-0.269  class=baseline
+    roll24    val Acc=0.543 BAcc=0.487 AUC=0.493 dAUC=-0.0742 Sharpe=0.847 MDD=-0.282 CI=[-0.1367,-0.0076] | test Acc=0.568 AUC=0.482 dAUC=-0.0682 Sharpe=0.401 MDD=-0.381  class=val_worse
+    roll36    val Acc=0.562 BAcc=0.495 AUC=0.506 dAUC=-0.0618 Sharpe=0.886 MDD=-0.272 CI=[-0.1188,-0.0013] | test Acc=0.591 AUC=0.476 dAUC=-0.0740 Sharpe=0.449 MDD=-0.359  class=val_worse
+    roll48    val Acc=0.551 BAcc=0.492 AUC=0.518 dAUC=-0.0498 Sharpe=0.848 MDD=-0.296 CI=[-0.1065,0.0063] | test Acc=0.630 AUC=0.537 dAUC=-0.0130 Sharpe=0.592 MDD=-0.335  class=val_worse
+    roll60    val Acc=0.531 BAcc=0.470 AUC=0.497 dAUC=-0.0699 Sharpe=0.702 MDD=-0.231 CI=[-0.1120,-0.0285] | test Acc=0.615 AUC=0.509 dAUC=-0.0412 Sharpe=0.651 MDD=-0.259  class=val_worse
+  [clf_price_HistGBDT] 仅价格·HistGBDT (补充)
+    base      val Acc=0.586 BAcc=0.542 AUC=0.572 dAUC=0.0000 Sharpe=1.122 MDD=-0.170 CI=[0.0000,0.0000] | test Acc=0.576 AUC=0.531 dAUC=0.0000 Sharpe=0.611 MDD=-0.315  class=baseline
+    roll24    val Acc=0.516 BAcc=0.477 AUC=0.497 dAUC=-0.0754 Sharpe=0.757 MDD=-0.247 CI=[-0.1366,-0.0039] | test Acc=0.533 AUC=0.500 dAUC=-0.0314 Sharpe=0.318 MDD=-0.439  class=val_worse
+    roll36    val Acc=0.543 BAcc=0.483 AUC=0.528 dAUC=-0.0442 Sharpe=0.719 MDD=-0.296 CI=[-0.1068,0.0249] | test Acc=0.560 AUC=0.472 dAUC=-0.0588 Sharpe=0.392 MDD=-0.428  class=val_worse
+    roll48    val Acc=0.566 BAcc=0.510 AUC=0.533 dAUC=-0.0396 Sharpe=0.973 MDD=-0.294 CI=[-0.0988,0.0212] | test Acc=0.603 AUC=0.566 dAUC=0.0344 Sharpe=0.608 MDD=-0.461  class=test_only
+    roll60    val Acc=0.562 BAcc=0.491 AUC=0.532 dAUC=-0.0402 Sharpe=0.778 MDD=-0.311 CI=[-0.0918,0.0161] | test Acc=0.572 AUC=0.529 dAUC=-0.0017 Sharpe=0.411 MDD=-0.462  class=val_worse
+  [reg_full_Ridge] 全量·Ridge (主要)
+    base      val RMSE=0.0339 R2=0.037 IC=0.207 DA=0.582 dRMSE=0.0000 Sharpe=1.184 CI=[0.0000,0.0000] | test RMSE=0.0385 R2=-0.014 IC=0.156 dRMSE=0.0000 Sharpe=0.813  class=baseline
+    roll24    val RMSE=0.0344 R2=0.014 IC=0.158 DA=0.535 dRMSE=-0.0004 Sharpe=0.851 CI=[-0.0016,0.0007] | test RMSE=0.0415 R2=-0.175 IC=0.096 dRMSE=-0.0029 Sharpe=0.708  class=val_worse
+    roll36    val RMSE=0.0343 R2=0.018 IC=0.154 DA=0.516 dRMSE=-0.0003 Sharpe=0.893 CI=[-0.0013,0.0006] | test RMSE=0.0406 R2=-0.129 IC=0.161 dRMSE=-0.0021 Sharpe=0.792  class=val_worse
+    roll48    val RMSE=0.0342 R2=0.022 IC=0.139 DA=0.523 dRMSE=-0.0003 Sharpe=0.881 CI=[-0.0013,0.0006] | test RMSE=0.0402 R2=-0.107 IC=0.191 dRMSE=-0.0017 Sharpe=0.803  class=val_worse
+    roll60    val RMSE=0.0341 R2=0.027 IC=0.134 DA=0.531 dRMSE=-0.0002 Sharpe=0.885 CI=[-0.0006,0.0003] | test RMSE=0.0397 R2=-0.077 IC=0.187 dRMSE=-0.0012 Sharpe=0.701  class=val_worse
+  [reg_price_Ridge] 仅价格·Ridge (补充（起始年必需）)
+    base      val RMSE=0.0335 R2=0.060 IC=0.237 DA=0.613 dRMSE=0.0000 Sharpe=1.246 CI=[0.0000,0.0000] | test RMSE=0.0377 R2=0.027 IC=0.150 dRMSE=0.0000 Sharpe=0.750  class=baseline
+    roll24    val RMSE=0.0342 R2=0.024 IC=0.183 DA=0.590 dRMSE=-0.0006 Sharpe=0.844 CI=[-0.0017,0.0002] | test RMSE=0.0379 R2=0.019 IC=0.106 dRMSE=-0.0002 Sharpe=0.713  class=val_worse
+    roll36    val RMSE=0.0339 R2=0.039 IC=0.202 DA=0.586 dRMSE=-0.0004 Sharpe=0.967 CI=[-0.0013,0.0003] | test RMSE=0.0377 R2=0.031 IC=0.169 dRMSE=0.0001 Sharpe=0.756  class=test_only
+    roll48    val RMSE=0.0338 R2=0.044 IC=0.212 DA=0.594 dRMSE=-0.0003 Sharpe=0.974 CI=[-0.0011,0.0004] | test RMSE=0.0375 R2=0.039 IC=0.183 dRMSE=0.0002 Sharpe=0.791  class=test_only
+    roll60    val RMSE=0.0336 R2=0.054 IC=0.197 DA=0.594 dRMSE=-0.0001 Sharpe=1.096 CI=[-0.0004,0.0001] | test RMSE=0.0375 R2=0.041 IC=0.177 dRMSE=0.0003 Sharpe=0.847  class=test_only
+  [reg_price_HistGBDT] 仅价格·HistGBDT (主要)
+    base      val RMSE=0.0330 R2=0.092 IC=0.284 DA=0.609 dRMSE=0.0000 Sharpe=1.391 CI=[0.0000,0.0000] | test RMSE=0.0393 R2=-0.056 IC=0.108 dRMSE=0.0000 Sharpe=0.566  class=baseline
+    roll24    val RMSE=0.0375 R2=-0.177 IC=0.021 DA=0.480 dRMSE=-0.0046 Sharpe=0.647 CI=[-0.0067,-0.0025] | test RMSE=0.0411 R2=-0.154 IC=0.050 dRMSE=-0.0018 Sharpe=0.410  class=val_worse
+    roll36    val RMSE=0.0353 R2=-0.043 IC=0.129 DA=0.566 dRMSE=-0.0024 Sharpe=1.065 CI=[-0.0040,-0.0009] | test RMSE=0.0397 R2=-0.075 IC=0.089 dRMSE=-0.0003 Sharpe=0.524  class=val_worse
+    roll48    val RMSE=0.0346 R2=-0.003 IC=0.150 DA=0.562 dRMSE=-0.0017 Sharpe=1.067 CI=[-0.0033,-0.0003] | test RMSE=0.0389 R2=-0.032 IC=0.168 dRMSE=0.0004 Sharpe=0.717  class=test_only
+    roll60    val RMSE=0.0343 R2=0.018 IC=0.150 DA=0.566 dRMSE=-0.0013 Sharpe=1.003 CI=[-0.0020,-0.0006] | test RMSE=0.0397 R2=-0.078 IC=0.106 dRMSE=-0.0004 Sharpe=0.547  class=val_worse
+  [reg_full_HistGBDT] 全量·HistGBDT (补充)
+    base      val RMSE=0.0337 R2=0.052 IC=0.202 DA=0.598 dRMSE=0.0000 Sharpe=1.130 CI=[0.0000,0.0000] | test RMSE=0.0378 R2=0.023 IC=0.127 dRMSE=0.0000 Sharpe=0.721  class=baseline
+    roll24    val RMSE=0.0352 R2=-0.037 IC=0.060 DA=0.543 dRMSE=-0.0015 Sharpe=0.671 CI=[-0.0030,-0.0001] | test RMSE=0.0392 R2=-0.051 IC=0.028 dRMSE=-0.0014 Sharpe=0.454  class=val_worse
+    roll36    val RMSE=0.0344 R2=0.011 IC=0.163 DA=0.617 dRMSE=-0.0007 Sharpe=1.015 CI=[-0.0021,0.0005] | test RMSE=0.0385 R2=-0.013 IC=0.046 dRMSE=-0.0007 Sharpe=0.643  class=val_worse
+    roll48    val RMSE=0.0347 R2=-0.006 IC=0.083 DA=0.621 dRMSE=-0.0010 Sharpe=0.942 CI=[-0.0023,0.0001] | test RMSE=0.0379 R2=0.020 IC=0.094 dRMSE=-0.0001 Sharpe=0.765  class=val_worse
+    roll60    val RMSE=0.0343 R2=0.019 IC=0.103 DA=0.574 dRMSE=-0.0006 Sharpe=0.850 CI=[-0.0012,-0.0000] | test RMSE=0.0387 R2=-0.022 IC=0.096 dRMSE=-0.0009 Sharpe=0.716  class=val_worse
+
+--- family: retrain (重训频率（季度/半年/年度）) ---
+  [clf_full_Logistic] 全量·Logistic (主要)
+    base      val Acc=0.633 BAcc=0.586 AUC=0.604 dAUC=0.0000 Sharpe=1.357 MDD=-0.171 CI=[0.0000,0.0000] | test Acc=0.630 AUC=0.587 dAUC=0.0000 Sharpe=0.779 MDD=-0.201  class=baseline
+    semi      val Acc=0.625 BAcc=0.578 AUC=0.603 dAUC=-0.0007 Sharpe=1.337 MDD=-0.173 CI=[-0.0068,0.0057] | test Acc=0.619 AUC=0.574 dAUC=-0.0123 Sharpe=0.751 MDD=-0.201  class=val_worse
+    quarter   val Acc=0.625 BAcc=0.580 AUC=0.600 dAUC=-0.0034 Sharpe=1.314 MDD=-0.173 CI=[-0.0111,0.0040] | test Acc=0.619 AUC=0.578 dAUC=-0.0092 Sharpe=0.751 MDD=-0.201  class=val_worse
+  [reg_full_Ridge] 全量·Ridge (主要)
+    base      val RMSE=0.0339 R2=0.037 IC=0.207 DA=0.582 dRMSE=0.0000 Sharpe=1.184 CI=[0.0000,0.0000] | test RMSE=0.0385 R2=-0.014 IC=0.156 dRMSE=0.0000 Sharpe=0.813  class=baseline
+    semi      val RMSE=0.0339 R2=0.038 IC=0.207 DA=0.574 dRMSE=0.0000 Sharpe=1.146 CI=[-0.0001,0.0001] | test RMSE=0.0385 R2=-0.015 IC=0.145 dRMSE=-0.0000 Sharpe=0.816  class=val_moderate
+    quarter   val RMSE=0.0339 R2=0.038 IC=0.207 DA=0.578 dRMSE=0.0000 Sharpe=1.136 CI=[-0.0001,0.0001] | test RMSE=0.0382 R2=0.003 IC=0.154 dRMSE=0.0003 Sharpe=0.804  class=val_moderate+test_ok
+
+--- family: start_year (起始年份（丢弃 1946/1970 前样本）) ---
+  [clf_full_Logistic] 全量·Logistic (主要)
+    base      val Acc=0.633 BAcc=0.586 AUC=0.604 dAUC=0.0000 Sharpe=1.357 MDD=-0.171 CI=[0.0000,0.0000] | test Acc=0.630 AUC=0.587 dAUC=0.0000 Sharpe=0.779 MDD=-0.201  class=baseline
+    start1946 val Acc=0.555 BAcc=0.497 AUC=0.538 dAUC=-0.0657 Sharpe=0.893 MDD=-0.244 CI=[-0.1166,-0.0116] | test Acc=0.638 AUC=0.565 dAUC=-0.0221 Sharpe=0.735 MDD=-0.274  class=val_worse
+    start1970 val Acc=0.523 BAcc=0.488 AUC=0.521 dAUC=-0.0823 Sharpe=0.798 MDD=-0.240 CI=[-0.1358,-0.0211] | test Acc=0.658 AUC=0.564 dAUC=-0.0225 Sharpe=0.925 MDD=-0.192  class=val_worse
+  [reg_price_Ridge] 仅价格·Ridge (补充（起始年必需）)
+    base      val RMSE=0.0335 R2=0.060 IC=0.237 DA=0.613 dRMSE=0.0000 Sharpe=1.246 CI=[0.0000,0.0000] | test RMSE=0.0377 R2=0.027 IC=0.150 dRMSE=0.0000 Sharpe=0.750  class=baseline
+    start1946 val RMSE=0.0338 R2=0.044 IC=0.217 DA=0.598 dRMSE=-0.0003 Sharpe=0.978 CI=[-0.0011,0.0004] | test RMSE=0.0375 R2=0.040 IC=0.179 dRMSE=0.0003 Sharpe=0.832  class=test_only
+    start1970 val RMSE=0.0342 R2=0.022 IC=0.198 DA=0.590 dRMSE=-0.0007 Sharpe=0.950 CI=[-0.0018,0.0002] | test RMSE=0.0375 R2=0.039 IC=0.180 dRMSE=0.0002 Sharpe=0.808  class=test_only
+  [clf_full_HistGBDT] 全量·HistGBDT (主要)
+    base      val Acc=0.582 BAcc=0.527 AUC=0.567 dAUC=0.0000 Sharpe=1.076 MDD=-0.166 CI=[0.0000,0.0000] | test Acc=0.611 AUC=0.550 dAUC=0.0000 Sharpe=0.681 MDD=-0.269  class=baseline
+    start1946 val Acc=0.551 BAcc=0.492 AUC=0.509 dAUC=-0.0584 Sharpe=0.768 MDD=-0.233 CI=[-0.1129,-0.0072] | test Acc=0.626 AUC=0.543 dAUC=-0.0068 Sharpe=0.731 MDD=-0.275  class=val_worse
+    start1970 val Acc=0.512 BAcc=0.470 AUC=0.489 dAUC=-0.0779 Sharpe=0.750 MDD=-0.252 CI=[-0.1427,-0.0113] | test Acc=0.607 AUC=0.468 dAUC=-0.0818 Sharpe=0.560 MDD=-0.380  class=val_worse
+  [reg_full_HistGBDT] 全量·HistGBDT (补充)
+    base      val RMSE=0.0337 R2=0.052 IC=0.202 DA=0.598 dRMSE=0.0000 Sharpe=1.130 CI=[0.0000,0.0000] | test RMSE=0.0378 R2=0.023 IC=0.127 dRMSE=0.0000 Sharpe=0.721  class=baseline
+    start1946 val RMSE=0.0344 R2=0.012 IC=0.124 DA=0.609 dRMSE=-0.0007 Sharpe=0.908 CI=[-0.0019,0.0003] | test RMSE=0.0385 R2=-0.013 IC=0.045 dRMSE=-0.0007 Sharpe=0.649  class=val_worse
+    start1970 val RMSE=0.0354 R2=-0.047 IC=0.094 DA=0.547 dRMSE=-0.0017 Sharpe=0.779 CI=[-0.0031,-0.0004] | test RMSE=0.0385 R2=-0.013 IC=0.089 dRMSE=-0.0007 Sharpe=0.764  class=val_worse
+
+--- family: weighting (指数衰减样本权重) ---
+  [clf_full_Logistic] 全量·Logistic (主要)
+    base      val Acc=0.633 BAcc=0.586 AUC=0.604 dAUC=0.0000 Sharpe=1.357 MDD=-0.171 CI=[0.0000,0.0000] | test Acc=0.630 AUC=0.587 dAUC=0.0000 Sharpe=0.779 MDD=-0.201  class=baseline
+    hl10      val Acc=0.594 BAcc=0.532 AUC=0.581 dAUC=-0.0230 Sharpe=1.025 MDD=-0.228 CI=[-0.0618,0.0185] | test Acc=0.634 AUC=0.520 dAUC=-0.0669 Sharpe=0.760 MDD=-0.214  class=val_worse
+    hl20      val Acc=0.609 BAcc=0.537 AUC=0.597 dAUC=-0.0067 Sharpe=1.091 MDD=-0.226 CI=[-0.0298,0.0157] | test Acc=0.654 AUC=0.542 dAUC=-0.0448 Sharpe=0.845 MDD=-0.192  class=val_worse
+    hl30      val Acc=0.617 BAcc=0.549 AUC=0.598 dAUC=-0.0054 Sharpe=1.240 MDD=-0.183 CI=[-0.0232,0.0107] | test Acc=0.661 AUC=0.553 dAUC=-0.0336 Sharpe=0.843 MDD=-0.201  class=val_worse
+    hl40      val Acc=0.629 BAcc=0.563 AUC=0.600 dAUC=-0.0039 Sharpe=1.297 MDD=-0.183 CI=[-0.0180,0.0091] | test Acc=0.654 AUC=0.560 dAUC=-0.0265 Sharpe=0.834 MDD=-0.201  class=val_worse
+  [clf_price_Logistic] 仅价格·Logistic (主要)
+    base      val Acc=0.617 BAcc=0.555 AUC=0.593 dAUC=0.0000 Sharpe=1.302 MDD=-0.173 CI=[0.0000,0.0000] | test Acc=0.646 AUC=0.594 dAUC=0.0000 Sharpe=0.811 MDD=-0.201  class=baseline
+    hl10      val Acc=0.617 BAcc=0.533 AUC=0.579 dAUC=-0.0143 Sharpe=1.058 MDD=-0.262 CI=[-0.0382,0.0136] | test Acc=0.650 AUC=0.537 dAUC=-0.0579 Sharpe=0.604 MDD=-0.362  class=val_worse
+    hl20      val Acc=0.617 BAcc=0.531 AUC=0.591 dAUC=-0.0023 Sharpe=1.067 MDD=-0.274 CI=[-0.0145,0.0113] | test Acc=0.673 AUC=0.569 dAUC=-0.0257 Sharpe=0.879 MDD=-0.192  class=val_worse
+    hl30      val Acc=0.617 BAcc=0.533 AUC=0.592 dAUC=-0.0014 Sharpe=1.077 MDD=-0.278 CI=[-0.0098,0.0067] | test Acc=0.665 AUC=0.580 dAUC=-0.0141 Sharpe=0.865 MDD=-0.201  class=val_worse
+    hl40      val Acc=0.617 BAcc=0.537 AUC=0.593 dAUC=-0.0001 Sharpe=1.152 MDD=-0.218 CI=[-0.0071,0.0061] | test Acc=0.669 AUC=0.584 dAUC=-0.0106 Sharpe=0.871 MDD=-0.201  class=val_worse
+  [reg_full_Ridge] 全量·Ridge (主要)
+    base      val RMSE=0.0339 R2=0.037 IC=0.207 DA=0.582 dRMSE=0.0000 Sharpe=1.184 CI=[0.0000,0.0000] | test RMSE=0.0385 R2=-0.014 IC=0.156 dRMSE=0.0000 Sharpe=0.813  class=baseline
+    hl10      val RMSE=0.0339 R2=0.038 IC=0.204 DA=0.586 dRMSE=0.0000 Sharpe=1.121 CI=[-0.0007,0.0008] | test RMSE=0.0420 R2=-0.204 IC=0.104 dRMSE=-0.0035 Sharpe=0.786  class=val_moderate
+    hl20      val RMSE=0.0338 R2=0.048 IC=0.193 DA=0.598 dRMSE=0.0002 Sharpe=1.191 CI=[-0.0003,0.0007] | test RMSE=0.0398 R2=-0.081 IC=0.129 dRMSE=-0.0013 Sharpe=0.760  class=val_moderate
+    hl30      val RMSE=0.0338 R2=0.048 IC=0.196 DA=0.590 dRMSE=0.0002 Sharpe=1.169 CI=[-0.0002,0.0006] | test RMSE=0.0391 R2=-0.047 IC=0.140 dRMSE=-0.0006 Sharpe=0.822  class=val_moderate
+    hl40      val RMSE=0.0338 R2=0.047 IC=0.196 DA=0.590 dRMSE=0.0002 Sharpe=1.157 CI=[-0.0001,0.0005] | test RMSE=0.0389 R2=-0.034 IC=0.145 dRMSE=-0.0004 Sharpe=0.853  class=val_moderate
+  [reg_price_Ridge] 仅价格·Ridge (补充（起始年必需）)
+    base      val RMSE=0.0335 R2=0.060 IC=0.237 DA=0.613 dRMSE=0.0000 Sharpe=1.246 CI=[0.0000,0.0000] | test RMSE=0.0377 R2=0.027 IC=0.150 dRMSE=0.0000 Sharpe=0.750  class=baseline
+    hl10      val RMSE=0.0338 R2=0.045 IC=0.223 DA=0.609 dRMSE=-0.0003 Sharpe=1.034 CI=[-0.0009,0.0002] | test RMSE=0.0381 R2=0.006 IC=0.100 dRMSE=-0.0004 Sharpe=0.739  class=val_worse
+    hl20      val RMSE=0.0336 R2=0.059 IC=0.229 DA=0.605 dRMSE=-0.0000 Sharpe=1.112 CI=[-0.0003,0.0002] | test RMSE=0.0377 R2=0.026 IC=0.137 dRMSE=-0.0000 Sharpe=0.803  class=val_worse
+    hl30      val RMSE=0.0335 R2=0.061 IC=0.234 DA=0.613 dRMSE=0.0000 Sharpe=1.290 CI=[-0.0002,0.0002] | test RMSE=0.0377 R2=0.029 IC=0.139 dRMSE=0.0000 Sharpe=0.836  class=val_moderate+test_ok
+    hl40      val RMSE=0.0335 R2=0.061 IC=0.235 DA=0.609 dRMSE=0.0000 Sharpe=1.254 CI=[-0.0001,0.0001] | test RMSE=0.0377 R2=0.030 IC=0.142 dRMSE=0.0000 Sharpe=0.858  class=val_moderate+test_ok
+
+--- selected candidates (val-only rule) ---
+{
+  "classification": null,
+  "regression": {
+    "tier": "T3",
+    "scheme_id": "reg_full_Ridge__hl30",
+    "cfg_key": "reg_full_Ridge",
+    "config_label": "全量·Ridge",
+    "variant": "hl30",
+    "spec": "扩展窗口·指数权重半衰期30年",
+    "role": "主要",
+    "val_primary_metric": "RMSE",
+    "val_primary": 0.03375202309059445,
+    "val_d_primary": 0.00019076610458809012,
+    "val_boot_ci": [
+      -0.00015784353191256002,
+      0.0005611864779364244
+    ],
+    "val_boot_p": 0.398,
+    "val_early_d_primary": -6.372162387627972e-05,
+    "val_late_d_primary": 0.00043692970303648576,
+    "test_primary_metric": "RMSE",
+    "test_primary": 0.03913775288368259,
+    "test_d_primary": -0.0006176779858167517,
+    "test_primary_better": false,
+    "test_n_secondary_better": 2,
+    "test_deltas": {
+      "R2": -0.0327815107659184,
+      "IC_Spearman": -0.016188438829065233,
+      "DA": 0.0038910505836575737,
+      "Sharpe": 0.009285371825687005
+    }
+  }
+}
+
+[c_windows] done. total 316.1s, fits=3338, schemes=68
+[c_windows] outputs -> D:\Assignment\2026.9\test01\数据\experiments\c_windows\results
